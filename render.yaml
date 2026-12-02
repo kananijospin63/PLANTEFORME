@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: club-ai-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --include=dev && npx prisma generate && npx next build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: MAKE_WEBHOOK_URL
+        sync: false
+      - key: MAKE_WEBHOOK_VALIDATION_URL
+        sync: false
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: WHATSAPP_GROUP_CHATGPT
+        sync: false
+      - key: WHATSAPP_GROUP_N8N
+        sync: false
+      - key: WHATSAPP_GROUP_ENTREPRENEURS
+        sync: false
+      - key: WHATSAPP_GROUP_GENERAL
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+    region: oregon
+    plan: free
+    autoDeploy: true
