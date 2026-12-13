@@ -32,6 +32,11 @@ services:
         sync: false
       - key: WEBHOOK_SECRET
         sync: false
+      # Secret HMAC des sessions admin. Obligatoire en production :
+      # sans lui, lib/auth.ts retombe sur un secret de développement public.
+      # Générer avec : openssl rand -base64 32
+      - key: AUTH_SECRET
+        sync: false
     region: oregon
     plan: free
     autoDeploy: true

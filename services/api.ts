@@ -4,8 +4,11 @@
 // Ce fichier est la SEULE interface entre le frontend et le
 // backend. Toutes les communications réseau passent ici.
 //
-// En développement : appelle le backend réel sur port 3001.
-// En production    : appelle NEXT_PUBLIC_API_URL.
+// NEXT_PUBLIC_API_URL pilote le comportement :
+//   - absente ou vide → appels relatifs `/api/...` (frontend + API sur le
+//     même domaine : cas d'un déploiement unifié Next.js)
+//   - "mock"          → données locales simulées, aucune requête réseau
+//   - URL absolue     → appels vers une API hébergée séparément
 // Ne jamais mettre de clés secrètes ici (Make, DB, etc.).
 // ============================================================
 
@@ -55,10 +58,16 @@ interface BackendInscriptionResponse {
   data?: BackendInscriptionResponse
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? ''
+const RAW_API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').trim()
 
-// Mode mock uniquement si NEXT_PUBLIC_API_URL est absent
-const USE_MOCK = !API_URL
+// Mode mock UNIQUEMENT sur demande explicite ("mock").
+// Une variable absente ou vide ne doit plus basculer en mock : en production,
+// cela afficherait de fausses inscriptions réussies alors que rien n'est
+// enregistré en base — le pire scénario possible pour une plateforme payante.
+const USE_MOCK = RAW_API_URL.toLowerCase() === 'mock'
+
+// Sans slash final, pour éviter `//api/formations`
+const API_URL = USE_MOCK ? '' : RAW_API_URL.replace(/\/+$/, '')
 
 // Simule un délai réseau en mode mock (ms)
 const MOCK_DELAY = 800

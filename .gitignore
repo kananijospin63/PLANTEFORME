@@ -28,6 +28,9 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+# Sauvegardes d'env (ne matchent pas `.env*.local`, donc à exclure explicitement)
+.env.local.bak*
+*.env.bak*
 
 # Vercel
 .vercel

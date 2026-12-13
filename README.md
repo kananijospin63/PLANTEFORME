@@ -91,14 +91,23 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Variables (`.env.local`) :
+Variables (`.env.local`, voir `.env.example`) :
 
 ```bash
-NEXT_PUBLIC_API_URL=http://localhost:3001
+NEXT_PUBLIC_API_URL=
 ```
 
-> Si `NEXT_PUBLIC_API_URL` est vide, `services/api.ts` bascule en **mode mock**
-> (données locales, délai simulé, aucune inscription persistée).
+`NEXT_PUBLIC_API_URL` pilote le comportement de `services/api.ts` :
+
+| Valeur | Comportement |
+|--------|--------------|
+| vide | appels relatifs `/api/...` — frontend et API sur le même domaine |
+| `mock` | données locales simulées, aucune inscription persistée |
+| URL absolue | appels vers une API hébergée séparément (ex. `http://localhost:3001`) |
+
+> Le mode mock doit désormais être demandé **explicitement** (`NEXT_PUBLIC_API_URL=mock`).
+> Une variable absente ne bascule plus en mock : en production, cela afficherait de
+> fausses inscriptions réussies alors que rien n'est enregistré en base.
 
 ### 2. Backend
 
