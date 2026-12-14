@@ -3,6 +3,7 @@
 // ============================================================
 
 import { prisma }                    from '@/lib/prisma'
+import { Prisma }                    from '@prisma/client'
 import { generateReference }          from '@/lib/reference'
 import {
   buildMakePayload,
@@ -24,6 +25,9 @@ import type {
 import type { Formation, Participant } from '@prisma/client'
 
 // ── Erreurs métier ────────────────────────────────────────────
+
+/** Nombre de tentatives en cas de collision de référence. */
+const REFERENCE_MAX_ATTEMPTS = 5
 
 export class DoublonInscriptionError extends Error {
   constructor() {
@@ -57,6 +61,67 @@ function normalizeLieu(value: unknown): {
     ville:   lieu.ville   ?? '',
     pays:    lieu.pays    ?? '',
   }
+}
+
+// ── Création avec référence unique ────────────────────────────
+
+type InscriptionWithRelations = Prisma.InscriptionGetPayload<{
+  include: { formation: true; participant: true }
+}>
+
+/**
+ * Crée l'inscription en base en garantissant l'unicité de la référence.
+ *
+ * `generateReference` compte les inscriptions de l'année : deux
+ * soumissions simultanées peuvent calculer le même numéro. Dans ce
+ * cas Prisma lève P2002 sur `reference` ; on retente avec la
+ * référence suivante au lieu de renvoyer un 500 à l'utilisateur.
+ *
+ * Toute autre erreur (contrainte participant/formation, base
+ * injoignable…) remonte immédiatement à la route API.
+ */
+async function createInscriptionWithUniqueReference(params: {
+  motivation:    string
+  participantId: string
+  formationId:   string
+}): Promise<{ inscription: InscriptionWithRelations; reference: string }> {
+  let derniereErreur: unknown = null
+
+  for (let attempt = 0; attempt < REFERENCE_MAX_ATTEMPTS; attempt++) {
+    const reference = await generateReference()
+
+    try {
+      const inscription = await prisma.inscription.create({
+        data: {
+          reference,
+          motivation:    params.motivation,
+          statut:        'EN_ATTENTE',
+          participantId: params.participantId,
+          formationId:   params.formationId,
+        },
+        include: { formation: true, participant: true },
+      })
+
+      return { inscription, reference }
+    } catch (error) {
+      derniereErreur = error
+
+      const estCollisionReference =
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002' &&
+        String(error.meta?.target ?? '').includes('reference')
+
+      if (!estCollisionReference) throw error
+
+      logger.warn('Collision de référence à la création, nouvel essai', {
+        reference,
+        attempt: attempt + 1,
+      })
+    }
+  }
+
+  logger.server.error('inscription.service.createReference', derniereErreur)
+  throw derniereErreur ?? new Error('Création de l\'inscription impossible.')
 }
 
 // ── Logique principale ────────────────────────────────────────
@@ -103,21 +168,13 @@ export async function createInscription(
     throw new DoublonInscriptionError()
   }
 
-  // ── 4. Générer la référence ───────────────────────────────
-  const reference = await generateReference()
-
-  // ── 5. Créer l'inscription en base ───────────────────────
+  // ── 4 & 5. Générer la référence puis créer l'inscription ──
   const lieu = normalizeLieu(formation.lieu)
 
-  const inscription = await prisma.inscription.create({
-    data: {
-      reference,
-      motivation: data.motivation,
-      statut:     'EN_ATTENTE',
-      participantId: participant.id,
-      formationId:   formation.id,
-    },
-    include: { formation: true, participant: true },
+  const { inscription, reference } = await createInscriptionWithUniqueReference({
+    motivation:    data.motivation,
+    participantId: participant.id,
+    formationId:   formation.id,
   })
 
   logger.inscription.created(reference, data.formationSlug, maskEmail(data.email))

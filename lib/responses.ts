@@ -83,6 +83,20 @@ export function serverError(
   )
 }
 
+/**
+ * 503 — dépendance indisponible (base de données, service externe).
+ * Distinct du 500 : le problème est temporaire et n'est pas imputable
+ * à la requête du client.
+ */
+export function serviceUnavailable(
+  message = "Le service est momentanément indisponible. Veuillez réessayer dans quelques instants."
+): NextResponse<ErrorResponse> {
+  return NextResponse.json(
+    { success: false, message, code: 'SERVICE_UNAVAILABLE' },
+    { status: 503 }
+  )
+}
+
 // ── Helper Zod ───────────────────────────────────────────────
 
 import { ZodError } from 'zod'

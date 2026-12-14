@@ -3,11 +3,13 @@
 // ============================================================
 
 import { NextRequest, NextResponse } from 'next/server'
+import { Prisma } from '@prisma/client'
 import { ZodError } from 'zod'
 import { inscriptionSchema } from '@/lib/validations'
 import { createInscription } from '@/lib/services/inscription.service'
 import {
   FormationNotFoundError,
+  FormationInactiveError,
 } from '@/lib/services/formation.service'
 import { DoublonInscriptionError } from '@/lib/services/inscription.service'
 import {
@@ -17,6 +19,7 @@ import {
   conflict,
   fromZodError,
   serverError,
+  serviceUnavailable,
 } from '@/lib/responses'
 import { logger } from '@/lib/logger'
 
@@ -68,9 +71,25 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const result = await createInscription(input)
     return created(result.data, result.message)
   } catch (error) {
+    // ── Erreurs métier : traduites en 4xx explicites ────────
+    // Sans ce bloc, toute erreur non listée tombait dans le
+    // `catch` final et renvoyait un 500 « erreur interne »
+    // indéchiffrable, alors que la cause était parfaitement
+    // connue (formation fermée, doublon, base injoignable…).
+
     // Formation introuvable
     if (error instanceof FormationNotFoundError) {
       return notFound(error.message)
+    }
+
+    // Formation existante mais non ouverte aux inscriptions
+    // (statut COMPLETE ou ANNULEE) — cas qui produisait un 500.
+    if (error instanceof FormationInactiveError) {
+      logger.warn('Inscription refusée — formation fermée', {
+        route: 'POST /api/inscriptions',
+        error: error.message,
+      })
+      return conflict(error.message)
     }
 
     // Doublon
@@ -78,7 +97,37 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return conflict('Vous etes deja inscrit a cette formation.')
     }
 
-    // Erreur serveur
+    // ── Erreurs Prisma : distinguer l'infrastructure du bug ──
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      // Contrainte d'unicité (course entre deux soumissions)
+      if (error.code === 'P2002') {
+        logger.warn('Violation de contrainte unique à l\'inscription', {
+          route: 'POST /api/inscriptions',
+          target: String(error.meta?.target ?? ''),
+        })
+        return conflict('Vous etes deja inscrit a cette formation.')
+      }
+
+      // Table ou colonne absente : migrations non appliquées
+      if (error.code === 'P2021' || error.code === 'P2022') {
+        logger.server.error('POST /api/inscriptions — schéma incomplet', error)
+        return serviceUnavailable(
+          "Le service d'inscription n'est pas encore disponible. Merci de nous contacter sur WhatsApp."
+        )
+      }
+    }
+
+    if (
+      error instanceof Prisma.PrismaClientInitializationError ||
+      error instanceof Prisma.PrismaClientRustPanicError
+    ) {
+      logger.server.error('POST /api/inscriptions — base injoignable', error)
+      return serviceUnavailable(
+        "Le service d'inscription est momentanément indisponible. Veuillez réessayer dans quelques instants."
+      )
+    }
+
+    // ── Dernier recours : vrai bug serveur ──────────────────
     logger.server.error('POST /api/inscriptions', error)
     return serverError()
   }

@@ -60,10 +60,30 @@ export async function generateReference(): Promise<string> {
     }
   }
 
-  // Fallback avec timestamp pour garantir l'unicité
-  const ts = Date.now().toString().slice(-6)
-  const year2 = new Date().getFullYear()
-  return `${PREFIX}-${year2}-${ts}`
+  // Fallback : numéro aléatoire sur 4 chiffres, en vérifiant l'unicité.
+  // Le format doit rester `CLUBAI-AAAA-NNNN` : la validation de
+  // `isValidReference` et la regex côté admin (`^CLUBAI-\d{4}-\d{4}$`)
+  // rejettent toute autre forme. Un timestamp tronqué produisait
+  // 6 chiffres et cassait silencieusement la validation admin.
+  for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+    const sequence = String(Math.floor(Math.random() * 9000) + 1000)
+    const reference = `${PREFIX}-${year}-${sequence}`
+
+    try {
+      const existing = await prisma.inscription.findUnique({
+        where: { reference },
+        select: { id: true },
+      })
+      if (!existing) return reference
+    } catch (error) {
+      logger.server.error('generateReference.fallback', error)
+      throw error
+    }
+  }
+
+  throw new Error(
+    `Impossible de générer une référence unique pour ${year} après ${MAX_RETRIES} tentatives.`
+  )
 }
 
 /**

@@ -1,5 +1,5 @@
 {
-  "buildCommand": "prisma generate && prisma migrate deploy && next build",
+  "buildCommand": "prisma generate && prisma migrate deploy && (npm run db:seed || echo '[build] seed ignore - base injoignable') && next build",
   "installCommand": "npm install",
   "framework": "nextjs"
 }

@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2020",
+    "noEmit": true,
+    "isolatedModules": false
+  },
+  "include": ["prisma/**/*.ts"],
+  "exclude": ["node_modules", ".next", "backend"]
+}
