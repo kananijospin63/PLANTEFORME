@@ -13,6 +13,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { logger } from '@/lib/logger'
+import { authConfigStatus } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -31,11 +32,17 @@ interface HealthResponse {
     /** Slugs réellement ouverts aux inscriptions. */
     slugsActifs: string[]
   } | null
+  /** L'espace /admin est-il utilisable ? Aucune valeur n'est exposée. */
+  auth: {
+    ready: boolean
+    missing: string[]
+  }
   horodatage: string
 }
 
 export async function GET(): Promise<NextResponse<HealthResponse>> {
   const horodatage = new Date().toISOString()
+  const auth = authConfigStatus()
 
   try {
     const formations = await prisma.formation.findMany({
@@ -46,13 +53,14 @@ export async function GET(): Promise<NextResponse<HealthResponse>> {
     const actives = formations.filter((f) => f.statut === 'ACTIVE')
 
     const body: HealthResponse = {
-      status: actives.length > 0 ? 'ok' : 'degraded',
+      status: actives.length > 0 && auth.ready ? 'ok' : 'degraded',
       database: { reachable: 'ok' },
       formations: {
         total: formations.length,
         actives: actives.length,
         slugsActifs: actives.map((f) => f.slug),
       },
+      auth,
       horodatage,
     }
 
@@ -73,6 +81,7 @@ export async function GET(): Promise<NextResponse<HealthResponse>> {
           "La base de données est injoignable ou les migrations n'ont pas été appliquées.",
       },
       formations: null,
+      auth,
       horodatage,
     }
 

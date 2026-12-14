@@ -5,12 +5,35 @@
 import { NextResponse } from 'next/server'
 import {
   authenticate,
+  authConfigStatus,
   encodeSession,
   SESSION_COOKIE,
   SESSION_MAX_AGE,
 } from '@/lib/auth'
 
 export async function POST(request: Request) {
+  // ── Configuration incomplète : on refuse explicitement ────
+  // Sans ce garde-fou, `encodeSession` lèverait une exception et
+  // l'utilisateur verrait une erreur 500 opaque.
+  const config = authConfigStatus()
+  if (!config.ready) {
+    console.error(
+      '[auth] Connexion impossible — variables manquantes :',
+      config.missing.join(', ')
+    )
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          "L'espace d'administration n'est pas encore configuré. " +
+          'Variables manquantes : ' +
+          config.missing.join(', ') +
+          '.',
+      },
+      { status: 503 }
+    )
+  }
+
   let body: { email?: string; password?: string }
 
   try {
@@ -43,15 +66,23 @@ export async function POST(request: Request) {
 
   const response = NextResponse.json({ success: true, data: user })
 
-  response.cookies.set({
-    name: SESSION_COOKIE,
-    value: await encodeSession(user),
-    httpOnly: true,
-    sameSite: 'lax',
-    path: '/',
-    maxAge: SESSION_MAX_AGE,
-    secure: process.env.NODE_ENV === 'production',
-  })
+  try {
+    response.cookies.set({
+      name: SESSION_COOKIE,
+      value: await encodeSession(user),
+      httpOnly: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: SESSION_MAX_AGE,
+      secure: process.env.NODE_ENV === 'production',
+    })
+  } catch (error) {
+    console.error('[auth] Signature de session impossible', error)
+    return NextResponse.json(
+      { success: false, message: 'Configuration de session invalide.' },
+      { status: 503 }
+    )
+  }
 
   return response
 }
