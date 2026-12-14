@@ -136,12 +136,23 @@ function secretBytes(): Uint8Array | null {
   return new TextEncoder().encode(secret)
 }
 
+/**
+ * Encode des octets en base64url.
+ *
+ * `btoa` est indispensable : sans lui, la chaîne produite contient des
+ * caractères de code 0-255. La couche HTTP les ré-encode en UTF-8, et
+ * la valeur relue ne correspond plus à celle signée — la session était
+ * donc systématiquement rejetée. `btoa` garantit une sortie ASCII pure.
+ */
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = ''
   bytes.forEach((b) => {
     binary += String.fromCharCode(b)
   })
-  return binary.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  return btoa(binary)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '')
 }
 
 function toBase64Url(value: string): string {
