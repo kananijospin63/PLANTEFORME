@@ -1,5 +1,5 @@
 {
-  "buildCommand": "if [ -z \"$DATABASE_URL_UNPOOLED\" ]; then export DATABASE_URL_UNPOOLED=\"$DATABASE_URL\"; MIGRATE=0; else MIGRATE=1; fi; prisma generate && { [ \"$MIGRATE\" = \"1\" ] && prisma migrate deploy || echo '[build] migrations ignorees - DATABASE_URL_UNPOOLED absente'; } && (npm run db:seed || echo '[build] seed ignore - base injoignable') && next build",
+  "buildCommand": "prisma generate && ([ -z \"$DATABASE_URL_UNPOOLED\" ] || prisma migrate deploy) && (npm run db:seed || true) && next build",
   "installCommand": "npm install",
   "framework": "nextjs"
 }
