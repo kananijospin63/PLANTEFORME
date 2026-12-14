@@ -14,12 +14,11 @@ const nextConfig = {
   },
 
   async headers() {
-    // CORS : autoriser le frontend Vercel + localhost en dev
-    const frontendUrl =
-      process.env.FRONTEND_URL ||
-      process.env.NEXT_PUBLIC_APP_URL ||
-      'http://localhost:3000'
-
+    // En-têtes de sécurité uniquement.
+    // Le CORS est géré par `middleware.ts`, qui valide l'origine contre
+    // une liste blanche et pose `Vary: Origin`. Avoir les deux sources
+    // poser le même en-tête produisait un doublon invalide pour le
+    // navigateur selon l'ordre d'application.
     return [
       {
         source: '/api/:path*',
@@ -28,9 +27,6 @@ const nextConfig = {
           { key: 'X-Frame-Options',           value: 'DENY' },
           { key: 'X-XSS-Protection',          value: '1; mode=block' },
           { key: 'Referrer-Policy',           value: 'strict-origin-when-cross-origin' },
-          { key: 'Access-Control-Allow-Origin',  value: frontendUrl },
-          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, PUT, DELETE, OPTIONS' },
-          { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Authorization' },
         ],
       },
     ]

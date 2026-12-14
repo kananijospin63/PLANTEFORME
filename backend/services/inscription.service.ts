@@ -305,3 +305,133 @@ export async function validerInscription(
     },
   }
 }
+
+// ── Lecture des inscriptions (espace admin) ───────────────────
+
+export interface InscriptionListItem {
+  id: string
+  reference: string
+  statut: string
+  motivation: string
+  createdAt: string
+  makeNotified: boolean
+  participant: {
+    nom: string
+    prenom: string
+    email: string
+    telephone: string
+    fonction: string
+    entreprise: string | null
+    niveauIA: string
+  }
+  formation: {
+    titre: string
+    slug: string
+    date: string
+    heureDebut: string
+    heureFin: string
+    lieu: unknown
+    prix: number
+    prixAffiche: string
+  }
+}
+
+export interface ListInscriptionsResult {
+  data: InscriptionListItem[]
+  pagination: {
+    page: number
+    limit: number
+    total: number
+    totalPages: number
+    hasNextPage: boolean
+    hasPrevPage: boolean
+  }
+}
+
+/**
+ * Liste les inscriptions pour l'espace d'administration.
+ *
+ * Alimente /admin/inscriptions et /admin/participants : sans cette
+ * route, les pages admin restaient sur `data/admin.ts`, un jeu de
+ * données de démonstration.
+ */
+export async function listInscriptions(params: {
+  page?: number
+  limit?: number
+  search?: string
+  statut?: 'EN_ATTENTE' | 'CONFIRMEE' | 'ANNULEE'
+  formation?: string
+}): Promise<ListInscriptionsResult> {
+  const page = Math.max(1, params.page ?? 1)
+  const limit = Math.min(100, Math.max(1, params.limit ?? 50))
+  const skip = (page - 1) * limit
+
+  const where: Record<string, unknown> = {}
+
+  if (params.statut) where.statut = params.statut
+
+  if (params.formation) {
+    where.formation = { slug: params.formation }
+  }
+
+  if (params.search) {
+    const term = params.search
+    where.OR = [
+      { reference: { contains: term, mode: 'insensitive' } },
+      { participant: { nom: { contains: term, mode: 'insensitive' } } },
+      { participant: { prenom: { contains: term, mode: 'insensitive' } } },
+      { participant: { email: { contains: term, mode: 'insensitive' } } },
+    ]
+  }
+
+  const [total, inscriptions] = await Promise.all([
+    prisma.inscription.count({ where }),
+    prisma.inscription.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy: { createdAt: 'desc' },
+      include: { participant: true, formation: true },
+    }),
+  ])
+
+  const totalPages = Math.ceil(total / limit)
+
+  return {
+    data: inscriptions.map((i) => ({
+      id:         i.id,
+      reference:  i.reference,
+      statut:     i.statut,
+      motivation: i.motivation,
+      createdAt:  i.createdAt.toISOString(),
+      makeNotified: i.makeNotified,
+      participant: {
+        nom:        i.participant.nom,
+        prenom:     i.participant.prenom,
+        email:      i.participant.email,
+        telephone:  i.participant.telephone,
+        fonction:   i.participant.fonction,
+        entreprise: i.participant.entreprise,
+        niveauIA:   i.participant.niveauIA,
+      },
+      formation: {
+        titre:       i.formation.titre,
+        slug:        i.formation.slug,
+        date:        i.formation.date,
+        heureDebut:  i.formation.heureDebut,
+        heureFin:    i.formation.heureFin,
+        lieu:        i.formation.lieu,
+        prix:        i.formation.prix,
+        prixAffiche: i.formation.prixAffiche,
+      },
+    })),
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPrevPage: page > 1,
+    },
+  }
+}

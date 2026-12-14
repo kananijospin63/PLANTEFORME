@@ -26,6 +26,7 @@ import {
   HORAIRE_COMMUN,
   PRIX_COMMUN,
 } from '@/data/formations'
+import { INSCRIPTIONS, type AdminInscription } from '@/data/admin'
 
 // ------------------------------------------------------------
 // CONFIGURATION
@@ -333,6 +334,107 @@ export async function submitRegistration(
     }
   } catch (error) {
     console.error('[submitRegistration]', error)
+    return {
+      success: false,
+      error:
+        'La connexion au serveur a échoué. Vérifiez votre connexion internet et réessayez.',
+    }
+  }
+}
+
+// ------------------------------------------------------------
+// ADMIN — LECTURE DES INSCRIPTIONS
+// ------------------------------------------------------------
+
+/** Forme renvoyée par `GET /api/inscriptions` (backend Render). */
+interface InscriptionBackend {
+  id: string
+  reference: string
+  statut: string
+  motivation?: string
+  createdAt: string
+  participant?: {
+    nom?: string
+    prenom?: string
+    email?: string
+    telephone?: string
+    fonction?: string
+    entreprise?: string | null
+    niveauIA?: string
+  }
+  formation?: {
+    titre?: string
+    slug?: string
+    date?: string
+    prix?: number
+    prixAffiche?: string
+  }
+}
+
+const NIVEAU_LABEL: Record<string, AdminInscription['niveau']> = {
+  DEBUTANT: 'Débutant',
+  INTERMEDIAIRE: 'Intermédiaire',
+  AVANCE: 'Avancé',
+}
+
+function toAdminInscription(i: InscriptionBackend): AdminInscription {
+  return {
+    id:            i.id,
+    reference:     i.reference,
+    nom:           i.participant?.nom ?? '',
+    prenom:        i.participant?.prenom ?? '',
+    email:         i.participant?.email ?? '',
+    telephone:     i.participant?.telephone ?? '',
+    formationSlug: i.formation?.slug ?? '',
+    formation:     i.formation?.titre ?? '',
+    niveau:        NIVEAU_LABEL[i.participant?.niveauIA ?? ''] ?? 'Débutant',
+    statut:        i.statut as AdminInscription['statut'],
+    date:          i.createdAt,
+    montant:       i.formation?.prix ?? 0,
+  }
+}
+
+/**
+ * Récupère les inscriptions réelles pour l'espace d'administration.
+ *
+ * Les pages /admin/inscriptions et /admin/participants affichaient
+ * jusqu'ici `data/admin.ts`, un jeu de démonstration : les inscriptions
+ * réellement enregistrées n'étaient visibles nulle part.
+ */
+export async function getInscriptions(): Promise<ApiResponse<AdminInscription[]>> {
+  // — MOCK — démonstration hors ligne uniquement
+  if (USE_MOCK) {
+    await delay(MOCK_DELAY / 3)
+    return { success: true, data: INSCRIPTIONS }
+  }
+
+  try {
+    const res = await fetch(`${API_URL}/api/inscriptions?limit=100`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+    })
+
+    let json: { success?: boolean; data?: InscriptionBackend[]; message?: string } | null = null
+    try {
+      json = await res.json()
+    } catch {
+      json = null
+    }
+
+    if (!res.ok) {
+      return {
+        success: false,
+        error:
+          json?.message ??
+          `Impossible de charger les inscriptions (code ${res.status}).`,
+      }
+    }
+
+    const liste = Array.isArray(json?.data) ? json.data : []
+    return { success: true, data: liste.map(toAdminInscription) }
+  } catch (error) {
+    console.error('[getInscriptions]', error)
     return {
       success: false,
       error:

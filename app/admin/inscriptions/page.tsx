@@ -16,7 +16,6 @@ import {
   Filter,
 } from 'lucide-react'
 import {
-  INSCRIPTIONS,
   FORMATION_OPTIONS,
   STATUT_META,
   formatDate,
@@ -24,7 +23,7 @@ import {
   type AdminInscription,
   type StatutInscription,
 } from '@/data/admin'
-import { validerInscription } from '@/services/api'
+import { validerInscription, getInscriptions } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -41,7 +40,9 @@ const FILTRES: { valeur: 'TOUTES' | StatutInscription; label: string }[] = [
 ]
 
 export default function AdminInscriptionsPage() {
-  const [rows, setRows] = useState<AdminInscription[]>(INSCRIPTIONS)
+  const [rows, setRows] = useState<AdminInscription[]>([])
+  const [chargement, setChargement] = useState(true)
+  const [erreurChargement, setErreurChargement] = useState<string | null>(null)
   const [recherche, setRecherche] = useState('')
   const [statut, setStatut] = useState<'TOUTES' | StatutInscription>('TOUTES')
   const [formation, setFormation] = useState('TOUTES')
@@ -57,6 +58,31 @@ export default function AdminInscriptionsPage() {
     const slug = new URLSearchParams(window.location.search).get('formation')
     if (slug && FORMATION_OPTIONS.some((f) => f.slug === slug)) {
       setFormation(slug)
+    }
+  }, [])
+
+  // Chargement des inscriptions réelles depuis l'API.
+  // Avant cela, la page affichait `INSCRIPTIONS` (data/admin.ts),
+  // un jeu de démonstration : les vraies inscriptions n'apparaissaient
+  // jamais.
+  useEffect(() => {
+    let annule = false
+
+    getInscriptions()
+      .then((res) => {
+        if (annule) return
+        if (res.success && res.data) {
+          setRows(res.data)
+        } else {
+          setErreurChargement(res.error ?? 'Impossible de charger les inscriptions.')
+        }
+      })
+      .finally(() => {
+        if (!annule) setChargement(false)
+      })
+
+    return () => {
+      annule = true
     }
   }, [])
 
@@ -267,6 +293,37 @@ export default function AdminInscriptionsPage() {
           >
             <X size={13} />
           </button>
+        </div>
+      )}
+
+      {/* Chargement / erreur de récupération */}
+      {chargement && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="px-4 py-3 rounded-xl text-[12.5px]"
+          style={{
+            background: 'rgba(26,16,13,.04)',
+            border: '1px solid rgba(26,16,13,.1)',
+            color: 'rgba(26,16,13,.6)',
+          }}
+        >
+          Chargement des inscriptions…
+        </div>
+      )}
+
+      {erreurChargement && (
+        <div
+          role="alert"
+          className="px-4 py-3 rounded-xl text-[12.5px]"
+          style={{
+            background: 'rgba(161,58,47,.07)',
+            border: '1px solid rgba(161,58,47,.2)',
+            color: '#a13a2f',
+          }}
+        >
+          <span className="font-semibold">Erreur — </span>
+          {erreurChargement}
         </div>
       )}
 

@@ -4,9 +4,15 @@
 // /admin/participants — répertoire des participants
 // ============================================================
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search, Mail, Phone, ChevronDown } from 'lucide-react'
-import { INSCRIPTIONS, STATUT_META, formatDate, type NiveauIA } from '@/data/admin'
+import {
+  STATUT_META,
+  formatDate,
+  type AdminInscription,
+  type NiveauIA,
+} from '@/data/admin'
+import { getInscriptions } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -24,13 +30,29 @@ const NIVEAU_COULEUR: Record<NiveauIA, { bg: string; color: string }> = {
 }
 
 export default function AdminParticipantsPage() {
+  const [rows, setRows] = useState<AdminInscription[]>([])
   const [recherche, setRecherche] = useState('')
   const [niveau, setNiveau] = useState<'TOUS' | NiveauIA>('TOUS')
+
+  // Participants réels, via l'API (auparavant `INSCRIPTIONS`, un jeu
+  // de démonstration de data/admin.ts).
+  useEffect(() => {
+    let annule = false
+
+    getInscriptions().then((res) => {
+      if (annule) return
+      if (res.success && res.data) setRows(res.data)
+    })
+
+    return () => {
+      annule = true
+    }
+  }, [])
 
   const participants = useMemo(() => {
     const q = recherche.trim().toLowerCase()
 
-    return INSCRIPTIONS.filter((p) => {
+    return rows.filter((p) => {
       const matchQ =
         !q ||
         `${p.prenom} ${p.nom}`.toLowerCase().includes(q) ||
@@ -38,11 +60,11 @@ export default function AdminParticipantsPage() {
       const matchNiveau = niveau === 'TOUS' || p.niveau === niveau
       return matchQ && matchNiveau
     })
-  }, [recherche, niveau])
+  }, [rows, recherche, niveau])
 
   const repartition = NIVEAUX.map((n) => ({
     niveau: n,
-    total: INSCRIPTIONS.filter((p) => p.niveau === n).length,
+    total: rows.filter((p) => p.niveau === n).length,
   }))
 
   return (
@@ -66,7 +88,7 @@ export default function AdminParticipantsPage() {
               <div
                 className="h-full rounded-full"
                 style={{
-                  width: `${Math.round((r.total / INSCRIPTIONS.length) * 100)}%`,
+                  width: `${Math.round((r.total / Math.max(1, rows.length)) * 100)}%`,
                   background: NIVEAU_COULEUR[r.niveau].color,
                 }}
               />
