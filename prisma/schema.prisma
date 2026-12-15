@@ -120,3 +120,31 @@ model Inscription {
   @@index([statut])
   @@map("inscriptions")
 }
+
+// ============================================================
+// ADMIN — comptes de l'espace /admin
+// ============================================================
+// Les identifiants ne sont plus codés en dur ni lus depuis
+// l'environnement : ils sont stockés ici, avec un mot de passe
+// haché (scrypt + sel aléatoire).
+// ============================================================
+
+enum RoleAdmin {
+  ADMIN
+  FORMATEUR
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String    @map("password_hash") @db.Text
+  name         String
+  role         RoleAdmin @default(ADMIN)
+  poste        String
+  actif        Boolean   @default(true)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@index([actif])
+  @@map("admins")
+}

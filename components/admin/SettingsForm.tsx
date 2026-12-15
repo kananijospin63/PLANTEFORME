@@ -6,8 +6,8 @@
 
 import { useState } from 'react'
 import { Check, Save, Mail, Bell, CalendarDays, ShieldCheck } from 'lucide-react'
-import type { SessionUser } from '@/lib/auth'
-import { ROLE_LABEL } from '@/lib/auth'
+import type { SessionUser } from '@/lib/session'
+import { ROLE_LABEL } from '@/lib/session'
 
 const CARD: React.CSSProperties = {
   background: '#fff',

@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     )
   }
 
-  const user = authenticate(email, password)
+  const user = await authenticate(email, password)
 
   if (!user) {
     return NextResponse.json(

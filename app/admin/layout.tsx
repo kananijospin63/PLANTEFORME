@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import AdminShell from '@/components/admin/AdminShell'
-import { decodeSession, SESSION_COOKIE } from '@/lib/auth'
+import { decodeSession, SESSION_COOKIE } from '@/lib/session'
 
 export const metadata: Metadata = {
   title: 'Tableau de bord',

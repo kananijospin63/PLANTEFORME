@@ -25,8 +25,8 @@ import {
   ChevronDown,
   Zap,
 } from 'lucide-react'
-import type { SessionUser } from '@/lib/auth'
-import { ROLE_LABEL } from '@/lib/auth'
+import type { SessionUser } from '@/lib/session'
+import { ROLE_LABEL } from '@/lib/session'
 import { KPI, MESSAGES } from '@/data/admin'
 
 interface NavItem {

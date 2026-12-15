@@ -5,7 +5,7 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import SettingsForm from '@/components/admin/SettingsForm'
-import { decodeSession, SESSION_COOKIE } from '@/lib/auth'
+import { decodeSession, SESSION_COOKIE } from '@/lib/session'
 
 export default async function AdminParametresPage() {
   const session = await decodeSession(cookies().get(SESSION_COOKIE)?.value)
