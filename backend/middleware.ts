@@ -16,6 +16,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 const FALLBACK_ORIGINS = [
+  'https://planteforme.vercel.app',
   'https://planteforme-skxu.vercel.app',
   'https://planteforme-q4fc.vercel.app',
   'http://localhost:3000',
