@@ -4,7 +4,6 @@
 
 import { ArrowRight, CheckCircle } from 'lucide-react'
 import Button from '@/components/ui/Button'
-import HeroImages3D from '@/components/sections/HeroImages3D'
 import { DATE_COMMUNE, LIEU_COMMUN, getAllFormations } from '@/data/formations'
 
 const STATS = [
@@ -73,7 +72,7 @@ export default function HeroSection() {
 
       {/* ── Contenu ── */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 w-full z-[10]">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-8 items-center">
+        <div className="grid grid-cols-1 gap-8 items-center">
 
           {/* ── Colonne gauche ── */}
           <div className="flex flex-col">
@@ -168,11 +167,6 @@ export default function HeroSection() {
                 ))}
               </div>
             </div>
-          </div>
-
-          {/* ── Colonne droite : orbite 3D ── */}
-          <div className="hidden lg:flex items-center justify-center animate-fade-in lg:scale-90 xl:scale-100" style={{ minHeight:560 }}>
-            <HeroImages3D />
           </div>
         </div>
       </div>
