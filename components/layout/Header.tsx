@@ -62,10 +62,16 @@ export default function Header() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo.png"
-              alt="CLUB AI ULBu"
-              className="h-12 w-auto shrink-0 object-contain"
+              src="/images/logo-symbol.png"
+              alt=""
+              className="h-9 w-auto shrink-0 object-contain"
             />
+            <span
+              className="text-[15px] tracking-tight whitespace-nowrap"
+              style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, color: '#fff4e8' }}
+            >
+              CLUB AI <span style={{ color: 'var(--gold)' }}>ULBu</span>
+            </span>
           </Link>
 
           {/* ── Nav desktop ── */}

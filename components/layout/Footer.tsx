@@ -105,9 +105,12 @@ export default function Footer() {
 
           {/* Branding */}
           <div className="md:col-span-4">
-            <Link href="/" className="inline-flex items-center mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]" aria-label="CLUB AI ULBu">
+            <Link href="/" className="inline-flex items-center gap-3 mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]" aria-label="CLUB AI ULBu">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo.png" alt="CLUB AI ULBu" className="h-16 w-auto object-contain" />
+              <img src="/images/logo-symbol.png" alt="" className="h-12 w-auto object-contain" />
+              <span style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, fontSize: 18, color: S.cream, letterSpacing: '-.01em', whiteSpace: 'nowrap' }}>
+                CLUB AI <span style={{ color: S.gold }}>ULBu</span>
+              </span>
             </Link>
 
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: S.creamMuted }}>

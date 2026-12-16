@@ -156,12 +156,31 @@ export default function FormationCard({ formation }: FormationCardProps) {
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[9px] font-bold tracking-widest uppercase mb-1" style={{ color:'rgba(255,244,232,.3)' }}>Prix</p>
-            <p
-              className="font-black tracking-tight whitespace-nowrap"
-              style={{ fontFamily:'var(--font-unbounded)', fontSize:19, color:'#fff4e8', lineHeight:1.15 }}
-            >
-              {formation.prix}
-            </p>
+            <div className="flex items-baseline gap-2.5 flex-wrap">
+              <p
+                className="font-black tracking-tight whitespace-nowrap"
+                style={{ fontFamily:'var(--font-unbounded)', fontSize:19, color:'#fff4e8', lineHeight:1.15 }}
+              >
+                {formation.prix}
+              </p>
+              <span className="relative inline-flex items-center whitespace-nowrap" style={{ color:'rgba(255,244,232,.45)' }}>
+                <span
+                  className="font-bold"
+                  style={{ fontFamily:'var(--font-unbounded)', fontSize:13, textDecoration:'line-through', textDecorationColor:'#dc2626', textDecorationThickness:2 }}
+                >
+                  250 000 FBU
+                </span>
+                {/* croix rouge */}
+                <svg
+                  viewBox="0 0 24 24"
+                  className="absolute -top-1 -right-3.5"
+                  style={{ width:15, height:15, color:'#dc2626' }}
+                  aria-hidden="true"
+                >
+                  <path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" />
+                </svg>
+              </span>
+            </div>
             <p className="text-[9px] font-bold tracking-wide uppercase mt-1.5" style={{ color:'rgba(174,88,55,.9)' }}>
               Places limitées
             </p>
