@@ -260,13 +260,34 @@ export async function submitRegistration(
     motivation:    formData.motivation.trim(),
   }
 
-  try {
-    const res = await fetch(`${API_URL}/api/inscriptions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
+  // Une seule tentative peut échouer pendant le réveil du backend Render
+  // (free tier). On réessaie une fois avant d'afficher une erreur réseau.
+  let res: Response | null = null
+  let dernierErreurReseau: unknown = null
+  for (let tentative = 1; tentative <= 2; tentative++) {
+    try {
+      res = await fetch(`${API_URL}/api/inscriptions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      break
+    } catch (error) {
+      dernierErreurReseau = error
+      if (tentative < 2) await delay(1200)
+    }
+  }
 
+  if (!res) {
+    console.error('[submitRegistration] erreur réseau', dernierErreurReseau)
+    return {
+      success: false,
+      error:
+        'La connexion au serveur a échoué. Vérifiez votre connexion internet et réessayez.',
+    }
+  }
+
+  try {
     // Le serveur peut répondre autre chose que du JSON (502 HTML, proxy…).
     // On isole le parsing pour renvoyer un message exploitable.
     let json: BackendInscriptionResponse | null = null

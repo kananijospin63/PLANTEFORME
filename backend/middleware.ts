@@ -8,6 +8,7 @@
 // Origines autorisées :
 //   - FRONTEND_URL (peut contenir plusieurs valeurs séparées par des virgules)
 //   - les domaines connus de la plateforme, en repli
+//   - toute origine `*.vercel.app` (aperçus / branches de prévisualisation)
 //
 // Aucun cookie n'est utilisé côté backend : l'authentification vit sur
 // Vercel. On n'active donc pas `Access-Control-Allow-Credentials`.
@@ -31,6 +32,22 @@ function allowedOrigins(): string[] {
   return Array.from(new Set([...fromEnv, ...FALLBACK_ORIGINS]))
 }
 
+/**
+ * Toute origine Vercel (`*.vercel.app`) est autorisée : les URL de
+ * prévisualisation changent à chaque déploiement et une origine oubliée
+ * provoque un échec CORS silencieux côté navigateur ("Failed to fetch"),
+ * alors même que le backend répond normalement.
+ */
+function isAllowedOrigin(origin: string): boolean {
+  if (allowedOrigins().includes(origin)) return true
+  try {
+    const url = new URL(origin)
+    return url.protocol === 'https:' && url.hostname.endsWith('.vercel.app')
+  } catch {
+    return false
+  }
+}
+
 function applyCors(response: NextResponse, origin: string): NextResponse {
   response.headers.set('Access-Control-Allow-Origin', origin)
   response.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
@@ -44,7 +61,7 @@ function applyCors(response: NextResponse, origin: string): NextResponse {
 
 export function middleware(request: NextRequest): NextResponse {
   const origin = (request.headers.get('origin') ?? '').replace(/\/+$/, '')
-  const autorise = origin !== '' && allowedOrigins().includes(origin)
+  const autorise = origin !== '' && isAllowedOrigin(origin)
 
   // ── Preflight ────────────────────────────────────────────
   if (request.method === 'OPTIONS') {
