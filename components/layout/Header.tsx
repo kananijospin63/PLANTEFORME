@@ -37,12 +37,12 @@ export default function Header() {
   /* ── Styles scrolled / glass ── */
   const headerStyle: React.CSSProperties = scrolled
     ? {
-        background:   'rgb(35, 80, 27)',
+        background:   '#1c1310',
         borderBottom: '1px solid rgba(239,201,140,.14)',
-        boxShadow:    '0 4px 32px rgba(35,80,27,.45)',
+        boxShadow:    '0 4px 32px rgba(28,19,16,.45)',
       }
     : {
-        background:   'rgb(35, 80, 27)',
+        background:   '#1c1310',
         borderBottom: '1px solid rgba(239,201,140,.1)',
       }
 
@@ -156,7 +156,7 @@ export default function Header() {
         role="dialog" aria-modal="true" aria-label="Menu"
         className="md:hidden fixed inset-0 top-[68px] z-40 transition-all duration-300"
         style={{
-          background: 'rgb(35, 80, 27)',
+          background: '#1c1310',
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
           opacity:    menuOpen ? 1 : 0,
