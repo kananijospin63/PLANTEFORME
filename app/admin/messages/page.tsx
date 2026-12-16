@@ -159,7 +159,7 @@ export default function AdminMessagesPage() {
               <p className="text-[13px] leading-relaxed mt-4" style={{ color: 'rgba(26,16,13,.55)' }}>
                 Bien à vous,
                 <br />
-                L’équipe CLUB AI
+                L’équipe CLUB AI ULBu
               </p>
             </div>
 

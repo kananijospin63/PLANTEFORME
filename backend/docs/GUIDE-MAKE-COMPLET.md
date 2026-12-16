@@ -1,4 +1,4 @@
-# 🚀 Guide Make Complet — CLUB AI
+# 🚀 Guide Make Complet — CLUB AI ULBu
 ## Automatisation Inscription → Google Sheets → Gemini AI → Gmail
 
 > **Pour débutants** — Chaque étape est expliquée en détail.  
@@ -10,12 +10,12 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                      SCENARIO MAKE — CLUB AI                     │
+│                      SCENARIO MAKE — CLUB AI ULBu                     │
 │                                                                     │
 │                                                                     │
 │  ┌──────────────┐                                                   │
 │  │  MODULE 1    │                                                   │
-│  │  Webhooks    │  ← Reçoit les données du backend CLUB AI       │
+│  │  Webhooks    │  ← Reçoit les données du backend CLUB AI ULBu       │
 │  │  Custom      │                                                   │
 │  │  Webhook     │                                                   │
 │  └──────┬───────┘                                                   │
@@ -47,7 +47,7 @@
 │         ▼                                                           │
 │  ┌──────────────┐                                                   │
 │  │  MODULE 5    │                                                   │
-│  │  Gmail       │  ← Notifie CLUB AI d'une nouvelle inscription  │
+│  │  Gmail       │  ← Notifie CLUB AI ULBu d'une nouvelle inscription  │
 │  │  Send an     │                                                   │
 │  │  Email       │                                                   │
 │  └──────────────┘                                                   │
@@ -63,7 +63,7 @@ Avant d'ouvrir Make, assure-toi d'avoir :
 
 - [ ] Un compte Google (Gmail + Google Sheets)
 - [ ] La clé API Gemini (obtenir sur https://aistudio.google.com/app/apikey)
-- [ ] Le backend CLUB AI qui tourne
+- [ ] Le backend CLUB AI ULBu qui tourne
 - [ ] Le fichier `.env.local` du backend accessible
 
 ---
@@ -82,7 +82,7 @@ Avant d'ouvrir Make, assure-toi d'avoir :
 
 1. Une fois connecté → cliquer sur ton nom en haut à droite
 2. **Create a new organization**
-3. Nom : `CLUB AI`
+3. Nom : `CLUB AI ULBu`
 4. Confirmer
 
 ---
@@ -131,7 +131,7 @@ Avant d'ouvrir Make, assure-toi d'avoir :
 
 1. Dans Make → sur le module Webhook → cliquer **Run once**
    (Make se met en attente d'une requête)
-2. Sur ton site CLUB AI → faire une inscription test
+2. Sur ton site CLUB AI ULBu → faire une inscription test
 3. Make affiche : **"1 bundle received"**
 4. Cliquer sur le petit bulle qui apparaît sur le module
 5. Tu verras toutes les données du payload
@@ -149,7 +149,7 @@ Avant d'ouvrir Make, assure-toi d'avoir :
 
 1. Aller sur **https://sheets.google.com**
 2. Cliquer **Créer un nouveau document**
-3. Nommer la feuille : `CLUB AI – Inscriptions 2026`
+3. Nommer la feuille : `CLUB AI ULBu – Inscriptions 2026`
 4. Dans la **ligne 1**, créer exactement ces 16 colonnes :
 
 ```
@@ -195,7 +195,7 @@ P1 : Statut
 
 ### Étape 4.4 — Configurer le module
 
-1. **Spreadsheet ID** : cliquer sur le champ → chercher **CLUB AI – Inscriptions 2026**
+1. **Spreadsheet ID** : cliquer sur le champ → chercher **CLUB AI ULBu – Inscriptions 2026**
    (ou coller l'ID manuellement)
 2. **Sheet Name** : sélectionner **Feuille 1**
 3. **Column headers row** : `1`
@@ -337,7 +337,7 @@ Après avoir testé, la réponse Gemini sera accessible via :
 
 **Subject :**
 ```
-✅ {{1.prenom}}, votre inscription à "{{1.formation.titre}}" est confirmée — CLUB AI
+✅ {{1.prenom}}, votre inscription à "{{1.formation.titre}}" est confirmée — CLUB AI ULBu
 ```
 
 **Content type :** `HTML`
@@ -359,7 +359,7 @@ Après avoir testé, la réponse Gemini sera accessible via :
 | `{{formationPrix}}` | `{{1.formation.prix}}` |
 | `{{whatsappGroupUrl}}` | `{{1.whatsappGroupUrl}}` |
 
-**From name :** `CLUB AI`
+**From name :** `CLUB AI ULBu`
 
 **Reply-to :** `clubai@gmail.com`
 
@@ -429,7 +429,7 @@ Après avoir testé, la réponse Gemini sera accessible via :
 ### Étape 8.1 — Nommer le scénario
 
 1. En haut à gauche → cliquer sur **"New scenario"**
-2. Renommer en : `CLUB AI — Automatisation Inscriptions`
+2. Renommer en : `CLUB AI ULBu — Automatisation Inscriptions`
 3. Appuyer sur **Entrée**
 
 ### Étape 8.2 — Paramétrer l'exécution automatique
@@ -529,7 +529,7 @@ curl -X POST "https://hook.eu1.make.com/VOTRE_URL" \
       "lieu": "Centre CEPRODILUC, Bujumbura",
       "lieuNom": "Centre CEPRODILUC",
       "lieuVille": "Bujumbura",
-      "prix": "150 000 FBU"
+      "prix": "200 000 FBU"
     },
     "whatsappGroupUrl": "https://chat.whatsapp.com/TEST",
     "sheets": {
@@ -546,12 +546,12 @@ curl -X POST "https://hook.eu1.make.com/VOTRE_URL" \
       "dateFormation": "01 – 05 DÉCEMBRE 2026",
       "heure": "15H30 – 19H30",
       "lieu": "Centre CEPRODILUC, Bujumbura",
-      "prix": "150 000 FBU",
+      "prix": "200 000 FBU",
       "motivation": "Je veux apprendre l IA pour tester.",
       "statut": "EN ATTENTE"
     },
     "gemini": {
-      "prompt": "Tu es un conseiller CLUB AI. Génère un message de bienvenue chaleureux et motivant pour Jean qui s inscrit à la formation MAÎTRISER CHATGPT, GEMINI & CLAUDE. Jean est débutant et sa motivation est : Je veux apprendre l IA pour tester. Maximum 3 paragraphes courts.",
+      "prompt": "Tu es un conseiller CLUB AI ULBu. Génère un message de bienvenue chaleureux et motivant pour Jean qui s inscrit à la formation MAÎTRISER CHATGPT, GEMINI & CLAUDE. Jean est débutant et sa motivation est : Je veux apprendre l IA pour tester. Maximum 3 paragraphes courts.",
       "prenom": "Jean",
       "formation": "MAÎTRISER CHATGPT, GEMINI & CLAUDE ET CRÉER DES VIDÉOS AVEC L'IA",
       "niveauIA": "Débutant",
@@ -616,7 +616,7 @@ P: EN ATTENTE
   "candidates": [{
     "content": {
       "parts": [{
-        "text": "Jean, bienvenue dans l'aventure CLUB AI ! ..."
+        "text": "Jean, bienvenue dans l'aventure CLUB AI ULBu ! ..."
       }]
     }
   }]
@@ -635,12 +635,12 @@ P: EN ATTENTE
 3. Vérifier ta boîte de réception
 
 **Résultat attendu :**
-- Email reçu avec objet : `✅ Jean, votre inscription à "MAÎTRISER CHATGPT, GEMINI & CLAUDE..." est confirmée — CLUB AI`
+- Email reçu avec objet : `✅ Jean, votre inscription à "MAÎTRISER CHATGPT, GEMINI & CLAUDE..." est confirmée — CLUB AI ULBu`
 - Email au design premium avec couleurs `#0F172A` et `#F59E0B`
 - Message Gemini personnalisé
 - Bouton WhatsApp vert
 - Boutons réseaux sociaux
-- Pied de page CLUB AI
+- Pied de page CLUB AI ULBu
 ✅
 
 ---
@@ -789,7 +789,7 @@ Make → **Dashboard** → graphique des exécutions
 | Intervalle min. | 15 min | 1 min |
 | Historique | 30 jours | 30 jours |
 
-> Pour CLUB AI avec ~50 inscriptions/mois :
+> Pour CLUB AI ULBu avec ~50 inscriptions/mois :
 > Chaque inscription = ~5 opérations Make.
 > 50 × 5 = 250 opérations/mois → **Plan Free suffisant** ✅
 
@@ -800,5 +800,5 @@ Make → **Dashboard** → graphique des exécutions
 En cas de problème :
 - **Make Help Center** : https://www.make.com/en/help
 - **Make Community** : https://community.make.com
-- **Email CLUB AI** : clubai@gmail.com
+- **Email CLUB AI ULBu** : clubai@gmail.com
 - **WhatsApp** : +257 77 165741

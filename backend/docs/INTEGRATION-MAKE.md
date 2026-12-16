@@ -1,4 +1,4 @@
-# CLUB AI — Guide d'intégration Make complète
+# CLUB AI ULBu — Guide d'intégration Make complète
 
 ## Vue d'ensemble
 
@@ -57,7 +57,7 @@ Email → Participant
 ### 3.1 Préparer le Google Sheet
 
 1. Aller sur [sheets.google.com](https://sheets.google.com)
-2. Créer un nouveau document nommé : **CLUB AI – Inscriptions 2026**
+2. Créer un nouveau document nommé : **CLUB AI ULBu – Inscriptions 2026**
 3. Créer les colonnes dans la ligne 1 :
 
 | A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P |
@@ -75,7 +75,7 @@ Email → Participant
 
 1. Après le module Webhook, ajouter : **Google Sheets** → **Add a Row**
 2. Connecter votre compte Google
-3. Sélectionner le spreadsheet **CLUB AI – Inscriptions 2026**
+3. Sélectionner le spreadsheet **CLUB AI ULBu – Inscriptions 2026**
 4. Sélectionner la feuille **Feuille 1**
 5. Mapper les colonnes avec les données du payload :
 
@@ -158,7 +158,7 @@ Le prompt demande à Gemini de générer un message :
 2. Connecter votre compte Google (clubai@gmail.com)
 3. Configurer :
    - **To** : `{{1.email}}`
-   - **Subject** : `✅ {{1.prenom}}, votre inscription à "{{1.formation.titre}}" est confirmée — CLUB AI`
+   - **Subject** : `✅ {{1.prenom}}, votre inscription à "{{1.formation.titre}}" est confirmée — CLUB AI ULBu`
    - **Content type** : HTML
    - **Content** : Coller le contenu de `templates/email-confirmation.html`
 
@@ -179,7 +179,7 @@ Le prompt demande à Gemini de générer un message :
 
 ---
 
-## ÉTAPE 6 — Notification Admin CLUB AI
+## ÉTAPE 6 — Notification Admin CLUB AI ULBu
 
 1. Après Gmail, ajouter un autre module **Gmail** → **Send an Email**
 2. Configurer :

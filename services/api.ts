@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// CLUB AI — Service API frontend
+// CLUB AI ULBu — Service API frontend
 // ============================================================
 // Ce fichier est la SEULE interface entre le frontend et le
 // backend. Toutes les communications réseau passent ici.

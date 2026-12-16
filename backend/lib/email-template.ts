@@ -45,7 +45,7 @@ export function buildConfirmationEmailHtml(data: EmailTemplateData): string {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Confirmation d'inscription — CLUB AI</title>
+  <title>Confirmation d'inscription — CLUB AI ULBu</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
@@ -92,7 +92,7 @@ export function buildConfirmationEmailHtml(data: EmailTemplateData): string {
           <tr>
             <td style="background-color:#0F172A; padding:32px 40px; text-align:center; position:relative;">
 
-              <!-- Nom CLUB AI avec lettres colorées -->
+              <!-- Nom CLUB AI ULBu avec lettres colorées -->
               <div style="font-family:'Montserrat',Arial,sans-serif; font-size:28px; font-weight:800; letter-spacing:-0.02em; line-height:1; margin-bottom:6px;">
                 <span style="color:#16A34A;">J</span><span style="color:#7C3AED;">O</span><span style="color:#16A34A;">V</span><span style="color:#7C3AED;">I</span><span style="color:#16A34A;">M</span>&nbsp;<span style="color:#7C3AED;">T</span><span style="color:#16A34A;">e</span><span style="color:#7C3AED;">c</span><span style="color:#16A34A;">h</span>
               </div>
@@ -274,7 +274,7 @@ export function buildConfirmationEmailHtml(data: EmailTemplateData): string {
 
               <!-- Copyright -->
               <div style="font-family:'Inter',Arial,sans-serif; font-size:11px; color:rgba(255,255,255,0.2); border-top:1px solid rgba(255,255,255,0.06); padding-top:14px; margin-top:14px;">
-                © ${new Date().getFullYear()} CLUB AI · Tous droits réservés<br>
+                © ${new Date().getFullYear()} CLUB AI ULBu · Tous droits réservés<br>
                 Cet email vous a été envoyé suite à votre inscription.
               </div>
             </td>
@@ -299,5 +299,5 @@ export function buildEmailSubject(prenom: string, formationTitre: string): strin
   const court = formationTitre.length > 40
     ? formationTitre.substring(0, 40) + '…'
     : formationTitre
-  return `✅ ${prenom}, votre inscription à "${court}" est confirmée — CLUB AI`
+  return `✅ ${prenom}, votre inscription à "${court}" est confirmée — CLUB AI ULBu`
 }

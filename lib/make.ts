@@ -55,7 +55,7 @@ export interface MakeRegistrationPayload {
     lieu:          string   // 'Centre CEPRODILUC, Bujumbura'
     lieuNom:       string
     lieuVille:     string
-    prix:          string   // '150 000 FBU'
+    prix:          string   // '200 000 FBU'
   }
 
   // ── WhatsApp ──
@@ -99,7 +99,7 @@ export interface MakeRegistrationPayload {
     linkedin:  string
   }
 
-  // ── Contact CLUB AI ──
+  // ── Contact CLUB AI ULBu ──
   contact: {
     email:      string
     whatsapp1:  string
@@ -205,7 +205,7 @@ function buildGeminiPrompt(
   niveauIA:   string,
   motivation: string
 ): string {
-  return `Tu es un conseiller bienveillant et enthousiaste de CLUB AI, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
+  return `Tu es un conseiller bienveillant et enthousiaste de CLUB AI ULBu, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
 
 Tu dois rédiger un message de confirmation d'inscription personnalisé pour ${prenom}.
 
@@ -230,7 +230,7 @@ Instructions importantes :
 Rédige uniquement le message, sans titre ni signature.`
 }
 
-// ── Réseaux sociaux CLUB AI ────────────────────────────────
+// ── Réseaux sociaux CLUB AI ULBu ────────────────────────────────
 
 const CLUBAI_SOCIALS = {
   facebook:  'https://www.facebook.com/jovim.code',
@@ -240,7 +240,7 @@ const CLUBAI_SOCIALS = {
   linkedin:  '', // à renseigner si nécessaire
 }
 
-// ── Contacts CLUB AI ───────────────────────────────────────
+// ── Contacts CLUB AI ULBu ───────────────────────────────────────
 
 const CLUBAI_CONTACT = {
   email:     'jovimcode@gmail.com',
@@ -367,7 +367,7 @@ function buildGeminiConfirmationPrompt(params: {
   heure:       string
   lieu:        string
 }): string {
-  return `Tu es un conseiller bienveillant de CLUB AI, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
+  return `Tu es un conseiller bienveillant de CLUB AI ULBu, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
 
 Tu dois rédiger le message de CONFIRMATION DÉFINITIVE de l'inscription de ${params.prenom}. Sa place est désormais réservée : l'émotion doit être celle d'une bonne nouvelle, pas d'un simple accusé de réception.
 

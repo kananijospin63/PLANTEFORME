@@ -74,7 +74,7 @@ export default function SocialLinks({
             href={reseau.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`CLUB AI sur ${reseau.label}`}
+            aria-label={`CLUB AI ULBu sur ${reseau.label}`}
             title={reseau.label}
             className="inline-flex items-center justify-center w-9 h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
             style={{ background: fond, border: `1px solid ${bordure}`, color: couleur }}

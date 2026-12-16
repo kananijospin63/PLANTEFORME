@@ -1,7 +1,7 @@
 ﻿'use client'
 
 // ============================================================
-// Page Confirmation d'inscription — CLUB AI
+// Page Confirmation d'inscription — CLUB AI ULBu
 // URL : /inscription/succes
 // ============================================================
 

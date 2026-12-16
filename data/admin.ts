@@ -1,5 +1,5 @@
 // ============================================================
-// CLUB AI — Données de démonstration du tableau de bord
+// CLUB AI ULBu — Données de démonstration du tableau de bord
 // ============================================================
 // Ces données alimentent l'espace /admin tant que le backend
 // (Prisma + PostgreSQL, dossier /backend) n'est pas branché.
@@ -123,7 +123,7 @@ export const INSCRIPTIONS: AdminInscription[] = ROWS.map((row, i) => {
     niveau,
     statut,
     date,
-    montant: 150000,
+    montant: 200000,
   }
 })
 
@@ -144,7 +144,7 @@ export const FORMATION_STATS = FORMATIONS.map((f) => {
     inscrits,
     capacite,
     remplissage: Math.round((inscrits / capacite) * 100),
-    revenus: inscrits * 150000,
+    revenus: inscrits * 200000,
   }
 })
 
@@ -242,7 +242,7 @@ export const MESSAGES: AdminMessage[] = [
     auteur: 'Rosine Kanyana',
     email: 'rosine.kanyana@yahoo.fr',
     sujet: 'Changement de session',
-    extrait: 'Serait-il possible de basculer mon inscription sur la session de décembre plutôt que celle de novembre ?',
+    extrait: 'Serait-il possible de basculer mon inscription sur la session de février plutôt que celle de janvier ?',
     date: '2026-11-19T11:48:00',
     lu: true,
   },
@@ -305,8 +305,8 @@ export function destinataires(
 export const NEWSLETTERS: Newsletter[] = [
   {
     id: 'nl-04',
-    objet: 'J-7 : votre place est confirmée pour décembre',
-    apercu: 'Bonjour, la session du 14 au 19 décembre approche. Voici tout ce qu’il faut savoir avant le premier jour…',
+    objet: 'J-7 : votre place est confirmée pour février',
+    apercu: 'Bonjour, la session du 08 au 20 février approche. Voici tout ce qu’il faut savoir avant le premier jour…',
     date: '2026-11-18T09:15:00',
     destinataires: 17,
     ouverture: 82,
@@ -325,7 +325,7 @@ export const NEWSLETTERS: Newsletter[] = [
   },
   {
     id: 'nl-02',
-    objet: 'Dernières places — session du 14 décembre',
+    objet: 'Dernières places — session du 08 février',
     apercu: 'Il reste quelques places pour la prochaine session. Inscription confirmée en moins de 2 minutes…',
     date: '2026-11-04T10:30:00',
     destinataires: 21,
@@ -335,7 +335,7 @@ export const NEWSLETTERS: Newsletter[] = [
   },
   {
     id: 'nl-01',
-    objet: 'Bienvenue dans la communauté CLUB AI',
+    objet: 'Bienvenue dans la communauté CLUB AI ULBu',
     apercu: 'Merci de votre confiance. Voici comment tirer le meilleur parti de votre formation…',
     date: '2026-10-27T07:45:00',
     destinataires: 12,

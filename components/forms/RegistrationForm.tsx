@@ -315,7 +315,7 @@ export default function RegistrationForm() {
       id="inscription-form"
       onSubmit={handleSubmit}
       noValidate
-      aria-label="Formulaire d'inscription à une formation CLUB AI"
+      aria-label="Formulaire d'inscription à une formation CLUB AI ULBu"
       className="flex flex-col gap-5"
     >
       {/* ── Erreur API globale ── */}
@@ -499,7 +499,7 @@ export default function RegistrationForm() {
         {/* Note confidentialité */}
         <p className="text-xs text-[#404040]/50 mt-4 leading-relaxed">
           Vos informations personnelles sont utilisées uniquement dans le cadre de votre
-          inscription aux formations CLUB AI et ne seront pas transmises à des tiers.
+          inscription aux formations CLUB AI ULBu et ne seront pas transmises à des tiers.
         </p>
 
         {/* Bouton de soumission */}

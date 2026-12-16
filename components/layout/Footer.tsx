@@ -3,7 +3,7 @@
 // ============================================================
 
 import Link from 'next/link'
-import { MapPin, MessageCircle, Calendar, Clock, Zap, ArrowRight, Lock } from 'lucide-react'
+import { MapPin, MessageCircle, Calendar, Clock, ArrowRight, Lock } from 'lucide-react'
 import { DATE_COMMUNE, PERIODE_GLOBALE, HORAIRE_COMMUN, LIEU_COMMUN, CONTACTS } from '@/data/formations'
 
 const NAV = {
@@ -105,18 +105,9 @@ export default function Footer() {
 
           {/* Branding */}
           <div className="md:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3 mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]" aria-label="CLUB AI">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `linear-gradient(135deg,${S.gold},${S.copper})` }}>
-                <Zap size={18} className="fill-current" style={{ color: S.espresso }} strokeWidth={2.5} />
-              </div>
-              <div>
-                <p style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, fontSize: 15, color: S.cream, letterSpacing: '-.01em' }}>
-                  CLUB <span style={{ color: S.gold }}>AI</span>
-                </p>
-                <p className="text-[10px] font-semibold tracking-widest uppercase mt-0.5" style={{ color: S.creamMuted }}>
-                  Bujumbura, Burundi
-                </p>
-              </div>
+            <Link href="/" className="inline-flex items-center mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]" aria-label="CLUB AI ULBu">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logo.png" alt="CLUB AI ULBu" className="h-16 w-auto object-contain" />
             </Link>
 
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: S.creamMuted }}>
@@ -170,7 +161,7 @@ export default function Footer() {
       <div style={{ borderTop: `1px solid ${S.divider}` }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs" style={{ color: 'rgba(255,244,232,.2)' }}>
-            © {new Date().getFullYear()} CLUB AI. Tous droits réservés. Bujumbura, Burundi.
+            © {new Date().getFullYear()} CLUB AI ULBu. Tous droits réservés. Bujumbura, Burundi.
           </p>
           <p className="text-xs" style={{ color: 'rgba(255,244,232,.15)' }}>Fait avec ❤️ au Burundi</p>
         </div>

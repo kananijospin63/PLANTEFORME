@@ -9,7 +9,7 @@ import { CONTACTS, LIEU_COMMUN } from '@/data/formations'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Contactez CLUB AI pour toute question sur nos formations en intelligence artificielle à Bujumbura.',
+  description: 'Contactez CLUB AI ULBu pour toute question sur nos formations en intelligence artificielle à Bujumbura.',
 }
 
 const S = { espresso:'#1a100d', gold:'var(--gold)', copper:'var(--copper)', cream:'#fff4e8', creamDark:'#f4eee5' }

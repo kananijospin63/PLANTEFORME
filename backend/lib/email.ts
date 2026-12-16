@@ -71,7 +71,7 @@ function buildConfirmationHtml(data: ConfirmationEmailData): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Confirmation d'inscription — CLUB AI</title>
+  <title>Confirmation d'inscription — CLUB AI ULBu</title>
   <style>
     body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #FAF8F3; margin: 0; padding: 20px; color: #1A1A1A; }
     .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); }
@@ -100,13 +100,13 @@ function buildConfirmationHtml(data: ConfirmationEmailData): string {
   <div class="container">
     <div class="header">
       <p class="header-title">Inscription confirmée</p>
-      <h1>CLUB AI</h1>
+      <h1>CLUB AI ULBu</h1>
     </div>
 
     <div class="body">
       <p class="greeting">Bonjour ${data.prenom} ${data.nom},</p>
       <p class="intro">
-        Votre inscription à la formation CLUB AI a bien été enregistrée.
+        Votre inscription à la formation CLUB AI ULBu a bien été enregistrée.
         Voici le récapitulatif de votre inscription.
       </p>
 
@@ -148,7 +148,7 @@ function buildConfirmationHtml(data: ConfirmationEmailData): string {
 
     <div class="footer">
       <p>
-        CLUB AI · Bujumbura, Burundi ·
+        CLUB AI ULBu · Bujumbura, Burundi ·
         <a href="https://wa.me/25779490806">WhatsApp</a>
       </p>
     </div>
@@ -160,7 +160,7 @@ function buildConfirmationHtml(data: ConfirmationEmailData): string {
 
 function buildConfirmationText(data: ConfirmationEmailData): string {
   return `
-CLUB AI — Confirmation d'inscription
+CLUB AI ULBu — Confirmation d'inscription
 ========================================
 
 Bonjour ${data.prenom} ${data.nom},
@@ -181,7 +181,7 @@ Conservez cette référence pour tout suivi.
 
 Contact : +257 79 49 08 06 (WhatsApp)
 
-CLUB AI · Bujumbura, Burundi
+CLUB AI ULBu · Bujumbura, Burundi
   `.trim()
 }
 
@@ -212,9 +212,9 @@ export async function sendConfirmationEmail(
 
   try {
     const info = await transporter.sendMail({
-      from: process.env.SMTP_FROM ?? 'CLUB AI <noreply@club-ai.com>',
+      from: process.env.SMTP_FROM ?? 'CLUB AI ULBu <noreply@club-ai.com>',
       to: data.toEmail,
-      subject: `Confirmation d'inscription — ${data.formationTitre} | CLUB AI`,
+      subject: `Confirmation d'inscription — ${data.formationTitre} | CLUB AI ULBu`,
       text: buildConfirmationText(data),
       html: buildConfirmationHtml(data),
     })

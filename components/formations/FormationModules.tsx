@@ -10,7 +10,7 @@ interface FormationModulesProps {
   modules: Module[]
   projetFinal: string
   sessions?: SessionFormation[]
-  /** Phrase d'intro du planning, ex. « 6 sessions, du 14 au 19 décembre 2026 — 15H30 – 18H30. » */
+  /** Phrase d'intro du planning, ex. « 6 sessions, du 08 au 13 février 2027 — 14H00 – 18H00. » */
   planningNote?: string
 }
 

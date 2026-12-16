@@ -38,7 +38,7 @@ export default function StatsSection() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-xl mb-14 md:mb-16">
           <SectionTitle
-            eyebrow="L'approche CLUB AI"
+            eyebrow="L'approche CLUB AI ULBu"
             title="Des chiffres qui reflètent notre philosophie."
             id="stats-title"
           />

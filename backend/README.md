@@ -1,6 +1,6 @@
-# CLUB AI — Backend API
+# CLUB AI ULBu — Backend API
 
-Backend complet de la plateforme d'inscription aux formations en Intelligence Artificielle de **CLUB AI**, Bujumbura, Burundi.
+Backend complet de la plateforme d'inscription aux formations en Intelligence Artificielle de **CLUB AI ULBu**, Bujumbura, Burundi.
 
 ---
 
@@ -162,7 +162,7 @@ Le backend démarre sur : **http://localhost:3001**
       "date": "05 OCTOBRE 2026",
       "heureDebut": "14H00",
       "heureFin": "17H00",
-      "prixAffiche": "150 000 FBU",
+      "prixAffiche": "200 000 FBU",
       ...
     }
   ]
@@ -319,7 +319,7 @@ Frontend (POST /api/inscriptions)
   │
   ├─ [Asynchrone] sendToMake()
   │     └─ Make envoie l'email de confirmation
-  │     └─ Make notifie CLUB AI
+  │     └─ Make notifie CLUB AI ULBu
   │
   └─ Réponse 201 avec référence
 ```

@@ -71,7 +71,7 @@ async function main() {
         role,
         poste:
           role === 'ADMIN'
-            ? 'Administrateur CLUB AI'
+            ? 'Administrateur CLUB AI ULBu'
             : 'Formateur IA',
         actif: true,
       },
@@ -82,7 +82,7 @@ async function main() {
         role,
         poste:
           role === 'ADMIN'
-            ? 'Administrateur CLUB AI'
+            ? 'Administrateur CLUB AI ULBu'
             : 'Formateur IA',
         actif: true,
       },

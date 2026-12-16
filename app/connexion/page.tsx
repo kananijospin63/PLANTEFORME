@@ -11,7 +11,7 @@ import { KPI, FORMATION_STATS } from '@/data/admin'
 
 export const metadata: Metadata = {
   title: 'Connexion',
-  description: 'Accès réservé à l’équipe CLUB AI.',
+  description: 'Accès réservé à l’équipe CLUB AI ULBu.',
   robots: { index: false, follow: false },
 }
 
@@ -69,7 +69,7 @@ export default function ConnexionPage() {
             className="text-[10px] font-bold uppercase tracking-[0.25em] mb-6"
             style={{ color: 'rgba(239,201,140,.55)' }}
           >
-            CLUB AI · Bujumbura
+            CLUB AI ULBu · Bujumbura
           </p>
           <h2
             className="text-[34px] leading-[1.15] tracking-tight mb-5 max-w-[420px]"

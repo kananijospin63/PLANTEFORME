@@ -31,7 +31,7 @@ Pour le modifier, éditez `buildGeminiPrompt()` (accusé de réception) ou `buil
 ### Accusé de réception (scénario 1)
 
 ```
-Tu es un conseiller bienveillant et enthousiaste de CLUB AI, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
+Tu es un conseiller bienveillant et enthousiaste de CLUB AI ULBu, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
 
 Rédige un message d'accusé de réception pour {{1.prenom}}, qui vient de s'inscrire à la formation « {{1.formation.titre}} ».
 
@@ -58,7 +58,7 @@ Réponds uniquement avec le message, sans titre, sans signature, sans formule de
 ### Confirmation (scénario 2)
 
 ```
-Tu es un conseiller bienveillant de CLUB AI, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
+Tu es un conseiller bienveillant de CLUB AI ULBu, une école de formation en intelligence artificielle basée à Bujumbura, au Burundi.
 
 Rédige le message de CONFIRMATION DÉFINITIVE de l'inscription de {{1.prenom}}. Sa place est désormais réservée : le ton doit être celui d'une bonne nouvelle, pas d'un simple accusé de réception.
 

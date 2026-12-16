@@ -9,9 +9,9 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Formations en Intelligence Artificielle',
   description:
-    "Découvrez les formations en IA de CLUB AI à Bujumbura : ChatGPT/Gemini/Claude, Automatisation n8n & Make, IA pour Entrepreneurs, Développement web avec l'IA.",
+    "Découvrez les formations en IA de CLUB AI ULBu à Bujumbura : ChatGPT/Gemini/Claude, Automatisation n8n & Make, IA pour Entrepreneurs, Développement web avec l'IA.",
   openGraph: {
-    title: 'Formations en Intelligence Artificielle | CLUB AI',
+    title: 'Formations en Intelligence Artificielle | CLUB AI ULBu',
     description:
       'Formations pratiques en IA à Bujumbura. Places limitées.',
   },

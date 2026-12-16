@@ -7,7 +7,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Zap, UserPlus } from 'lucide-react'
+import { Menu, X, UserPlus } from 'lucide-react'
 
 const NAV_ITEMS = [
   { label: 'Accueil',    href: '/'          },
@@ -58,30 +58,14 @@ export default function Header() {
           <Link
             href="/"
             className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] rounded"
-            aria-label="CLUB AI — Retour à l'accueil"
+            aria-label="CLUB AI ULBu — Retour à l'accueil"
           >
-            <div
-              className="flex items-center justify-center w-9 h-9 rounded-xl shrink-0"
-              style={{
-                background: 'linear-gradient(135deg, var(--gold), var(--copper))',
-                boxShadow:  '0 2px 12px rgba(174,88,55,.5)',
-              }}
-              aria-hidden="true"
-            >
-              <Zap size={16} className="fill-current" style={{ color: '#1a100d' }} strokeWidth={2.5} />
-            </div>
-
-            <div className="flex flex-col leading-none">
-              <span
-                className="text-[15px] tracking-tight"
-                style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, color: '#fff4e8' }}
-              >
-                CLUB <span style={{ color: 'var(--gold)' }}>AI</span>
-              </span>
-              <span style={{ fontSize: 9, color: 'rgba(239,201,140,.5)', fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', marginTop: 2 }}>
-                Intelligence Artificielle
-              </span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo.png"
+              alt="CLUB AI ULBu"
+              className="h-12 w-auto shrink-0 object-contain"
+            />
           </Link>
 
           {/* ── Nav desktop ── */}

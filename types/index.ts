@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// CLUB AI — Types TypeScript centralisés
+// CLUB AI ULBu — Types TypeScript centralisés
 // ============================================================
 
 // ------------------------------------------------------------
@@ -24,9 +24,9 @@ export interface Formation {
   modules: Module[]
   sessions?: SessionFormation[]   // planning jour par jour
   projetFinal: string
-  /** Version courte pour les pastilles : « 01 – 05 DÉCEMBRE 2026 » */
+  /** Version courte pour les pastilles : « 08 – 13 FÉVRIER 2027 » */
   date: string
-  /** Phrase complète : « Du 01 au 05 décembre 2026 » */
+  /** Phrase complète : « Du 08 au 13 février 2027 » */
   periode?: string
   /** « 15H30 – 19H30 » */
   horaire: string

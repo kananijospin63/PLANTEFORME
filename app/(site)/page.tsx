@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// Page d'Accueil — CLUB AI
+// Page d'Accueil — CLUB AI ULBu
 // URL : /
 // ============================================================
 
@@ -11,14 +11,14 @@ import CTASection from '@/components/sections/CTASection'
 import { getAllFormations, DATE_COMMUNE_LONG } from '@/data/formations'
 
 export const metadata: Metadata = {
-  // `absolute` court-circuite le template "%s | CLUB AI" du layout racine
+  // `absolute` court-circuite le template "%s | CLUB AI ULBu" du layout racine
   title: {
-    absolute: 'CLUB AI — Formations en Intelligence Artificielle | Bujumbura',
+    absolute: 'CLUB AI ULBu — Formations en Intelligence Artificielle | Bujumbura',
   },
   description:
     `Apprenez à utiliser l'intelligence artificielle concrètement à Bujumbura. Des formations pratiques : ChatGPT/Gemini/Claude, Automatisation n8n & Make, IA pour Entrepreneurs. Session du ${DATE_COMMUNE_LONG}.`,
   openGraph: {
-    title: 'CLUB AI — Formations en Intelligence Artificielle | Bujumbura',
+    title: 'CLUB AI ULBu — Formations en Intelligence Artificielle | Bujumbura',
     description:
       `Formations pratiques en IA à Bujumbura, du ${DATE_COMMUNE_LONG}. Inscrivez-vous maintenant.`,
   },

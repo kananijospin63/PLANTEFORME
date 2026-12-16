@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
         <div className="relative flex flex-col sm:flex-row sm:items-center gap-5 sm:justify-between">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: 'rgba(239,201,140,.6)' }}>
-              Session du 14 – 19 décembre 2026
+              Session du 08 – 20 février 2027
             </p>
             <h2
               className="text-[22px] sm:text-[26px] leading-tight tracking-tight mb-2"
@@ -434,7 +434,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <p className="text-[13px] font-bold mb-0.5" style={{ color: '#1a100d' }}>
-              Prochaine session — 14 au 19 décembre 2026
+              Prochaine session — 08 au 20 février 2027
             </p>
             <p className="text-[11.5px]" style={{ color: 'rgba(26,16,13,.45)' }}>
               Centre CEPRODILUC, Bujumbura · 15h00 – 19h00 · 4 formations

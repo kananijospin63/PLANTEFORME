@@ -31,7 +31,7 @@
     "lieu": "Centre CEPRODILUC, Bujumbura",
     "lieuNom": "Centre CEPRODILUC",
     "lieuVille": "Bujumbura",
-    "prix": "150 000 FBU"
+    "prix": "200 000 FBU"
   },
 
   "whatsappGroupUrl": "https://chat.whatsapp.com/BgwYG0nijyYHGLDh6ZYWCo?s=cl&p=a&mlu=4&ilr=4",
@@ -50,13 +50,13 @@
     "dateFormation": "01 – 05 DÉCEMBRE 2026",
     "heure": "15H30 – 19H30",
     "lieu": "Centre CEPRODILUC, Bujumbura",
-    "prix": "150 000 FBU",
+    "prix": "200 000 FBU",
     "motivation": "Je souhaite apprendre à utiliser l'IA pour automatiser mon activité.",
     "statut": "EN ATTENTE"
   },
 
   "gemini": {
-    "prompt": "Tu es un conseiller bienveillant et enthousiaste de CLUB AI... [prompt complet généré automatiquement]",
+    "prompt": "Tu es un conseiller bienveillant et enthousiaste de CLUB AI ULBu... [prompt complet généré automatiquement]",
     "prenom": "Jean",
     "formation": "MAÎTRISER CHATGPT, GEMINI & CLAUDE ET CRÉER DES VIDÉOS AVEC L'IA",
     "niveauIA": "Débutant",

@@ -15,9 +15,9 @@ export default function FormationsSection({ formations }: { formations: Formatio
         {/* En-tête */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-14">
           <SectionTitle
-            eyebrow="Programme 2026"
+            eyebrow="Programme 2027"
             title="Choisissez votre formation."
-            subtitle="Des parcours complémentaires pour maîtriser l'IA, automatiser votre travail et développer votre activité."
+            subtitle="Des parcours complémentaires pour maîtriser l'IA, automatiser votre travail et développer votre activité. Toutes les formations se déroulent l'après-midi."
             id="formations-section-title"
           />
           <div className="shrink-0">

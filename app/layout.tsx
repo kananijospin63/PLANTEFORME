@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// Layout racine — CLUB AI
+// Layout racine — CLUB AI ULBu
 // ============================================================
 
 import type { Metadata, Viewport } from 'next'
@@ -26,8 +26,8 @@ const unbounded = Unbounded({
 export const metadata: Metadata = {
   metadataBase: new URL('https://club-ai.com'),
   title: {
-    default: 'CLUB AI — Formations en Intelligence Artificielle | Bujumbura',
-    template: '%s | CLUB AI',
+    default: 'CLUB AI ULBu — Formations en Intelligence Artificielle | Bujumbura',
+    template: '%s | CLUB AI ULBu',
   },
   description:
     `Des formations pratiques en intelligence artificielle à Bujumbura. Apprenez à maîtriser ChatGPT, automatiser votre travail et développer votre activité avec l'IA. Prochaine session du ${DATE_COMMUNE_LONG}.`,
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     'n8n',
     'Make',
     'formation professionnelle',
-    'CLUB AI',
+    'CLUB AI ULBu',
     'entrepreneur',
     'productivité',
   ],
-  authors: [{ name: 'CLUB AI', url: 'https://club-ai.com' }],
-  creator: 'CLUB AI',
-  publisher: 'CLUB AI',
+  authors: [{ name: 'CLUB AI ULBu', url: 'https://club-ai.com' }],
+  creator: 'CLUB AI ULBu',
+  publisher: 'CLUB AI ULBu',
   robots: {
     index: true,
     follow: true,
@@ -62,8 +62,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://club-ai.com',
-    siteName: 'CLUB AI',
-    title: 'CLUB AI — Formations en Intelligence Artificielle | Bujumbura',
+    siteName: 'CLUB AI ULBu',
+    title: 'CLUB AI ULBu — Formations en Intelligence Artificielle | Bujumbura',
     description:
       `Des formations pratiques en IA à Bujumbura. ChatGPT, automatisation, IA pour entrepreneurs. Inscrivez-vous pour la session du ${DATE_COMMUNE_LONG}.`,
     images: [
@@ -71,13 +71,13 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'CLUB AI — Formations en Intelligence Artificielle à Bujumbura',
+        alt: 'CLUB AI ULBu — Formations en Intelligence Artificielle à Bujumbura',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CLUB AI — Formations en IA à Bujumbura',
+    title: 'CLUB AI ULBu — Formations en IA à Bujumbura',
     description:
       `Apprenez à utiliser l'intelligence artificielle concrètement. Formation pratique à Bujumbura, du ${DATE_COMMUNE_LONG}.`,
     images: ['/og-image.jpg'],

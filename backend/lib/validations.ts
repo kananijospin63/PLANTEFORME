@@ -11,7 +11,7 @@ import { z } from 'zod'
 
 const PHONE_REGEX = /^\+?[\d\s\-().]{7,20}$/
 
-/** Âge minimum pour suivre une formation CLUB AI. */
+/** Âge minimum pour suivre une formation CLUB AI ULBu. */
 export const AGE_MINIMUM = 18
 
 // ── Schéma d'inscription ─────────────────────────────────────

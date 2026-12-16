@@ -1,7 +1,7 @@
-# CLUB AI — Plateforme d'inscription aux formations IA
+# CLUB AI ULBu — Plateforme d'inscription aux formations IA
 
 Site public + espace d'administration de la plateforme de formations en intelligence
-artificielle de **CLUB AI**, Bujumbura, Burundi.
+artificielle de **CLUB AI ULBu**, Bujumbura, Burundi.
 
 Le dépôt contient **deux applications Next.js** :
 
@@ -162,7 +162,7 @@ ces informations dans un composant ou une page.
 export const DATE_COMMUNE    = '01 – 19 DÉCEMBRE 2026'
 export const PERIODE_GLOBALE = 'Du 01 au 19 décembre 2026'
 export const HORAIRE_COMMUN  = 'Matin & après-midi'
-export const PRIX_COMMUN     = '150 000 FBU'
+export const PRIX_COMMUN     = '200 000 FBU'
 ```
 
 Le backend doit rester aligné : `backend/prisma/seed.ts` reprend les mêmes
@@ -228,4 +228,4 @@ classes Tailwind (`bg-gold`, `text-copper/40`…) et sont modifiables à chaud v
 - L'espace `/admin` fonctionne sur des **données de démonstration**
   (`data/admin.ts`) : les actions (statuts, invitations, newsletter) ne sont pas
   persistées et aucun endpoint d'écriture n'existe encore côté backend.
-- Aucun système de paiement n'est branché (`150 000 FBU` réglés sur place).
+- Aucun système de paiement n'est branché (`200 000 FBU` réglés sur place).

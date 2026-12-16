@@ -43,7 +43,7 @@ export default function FormationsPage() {
           <div className="max-w-2xl">
             <div className="hero-pill mb-6 inline-flex">
               <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-              Programme 2026
+              Programme 2027
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-5">
               Nos formations en<br />Intelligence Artificielle.
@@ -52,6 +52,9 @@ export default function FormationsPage() {
             <p className="text-base md:text-lg text-white/60 leading-relaxed max-w-xl">
               {formations.length} formations complémentaires pour maîtriser les outils IA,
               automatiser votre travail et développer votre activité.
+            </p>
+            <p className="text-sm md:text-base text-[var(--gold)] font-semibold mt-4">
+              N.B. : toutes les formations se déroulent l&apos;après-midi.
             </p>
 
           </div>

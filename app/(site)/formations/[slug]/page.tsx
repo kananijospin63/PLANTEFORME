@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// Page Détail Formation — CLUB AI
+// Page Détail Formation — CLUB AI ULBu
 // URL : /formations/[slug]
 // ============================================================
 
@@ -37,10 +37,10 @@ export async function generateMetadata({
   return {
     // `absolute` évite la double suffixaison : le template racine
     // ne s'applique qu'aux segments enfants directs.
-    title: { absolute: `${formation.titre} | CLUB AI` },
+    title: { absolute: `${formation.titre} | CLUB AI ULBu` },
     description: formation.objectif,
     openGraph: {
-      title: `${formation.titre} | CLUB AI`,
+      title: `${formation.titre} | CLUB AI ULBu`,
       description: formation.objectif,
       type: 'article',
       url: `https://club-ai.com/formations/${formation.slug}`,

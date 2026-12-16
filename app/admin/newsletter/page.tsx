@@ -38,7 +38,7 @@ const AUDIENCES: AudienceId[] = ['TOUS', 'CONFIRMES', 'ATTENTE', 'FORMATION']
 
 const MODELE = `Bonjour,
 
-La session du 14 au 19 décembre approche. Voici les informations essentielles pour préparer votre participation.
+La session du 08 au 20 février approche. Voici les informations essentielles pour préparer votre participation.
 
 • Lieu : Centre CEPRODILUC, Bujumbura
 • Horaires : 15h00 – 19h00
@@ -47,7 +47,7 @@ La session du 14 au 19 décembre approche. Voici les informations essentielles p
 Répondez directement à cet email si vous avez la moindre question.
 
 À très bientôt,
-L'équipe CLUB AI`
+L'équipe CLUB AI ULBu`
 
 export default function AdminNewsletterPage() {
   const [audience, setAudience] = useState<AudienceId>('TOUS')
@@ -115,7 +115,7 @@ export default function AdminNewsletterPage() {
 
   function insererModele() {
     setMessage(MODELE)
-    if (!objet) setObjet('Préparer la session du 14 décembre')
+    if (!objet) setObjet('Préparer la session du 08 février')
   }
 
   return (
@@ -225,7 +225,7 @@ export default function AdminNewsletterPage() {
               type="text"
               value={objet}
               onChange={(e) => setObjet(e.target.value)}
-              placeholder="Ex. : Préparer la session du 14 décembre"
+              placeholder="Ex. : Préparer la session du 08 février"
               maxLength={120}
               className="w-full h-11 px-3.5 rounded-xl text-[12.5px] outline-none"
               style={{ background: 'rgba(26,16,13,.04)', color: '#1a100d', border: '1px solid transparent' }}
@@ -352,7 +352,7 @@ export default function AdminNewsletterPage() {
 
                 <div className="px-5 py-3" style={{ background: 'rgba(26,16,13,.03)', borderTop: '1px solid rgba(26,16,13,.06)' }}>
                   <p className="text-[9.5px] leading-relaxed" style={{ color: 'rgba(26,16,13,.35)' }}>
-                    CLUB AI · Centre CEPRODILUC, Bujumbura · Vous recevez cet email
+                    CLUB AI ULBu · Centre CEPRODILUC, Bujumbura · Vous recevez cet email
                     car vous êtes inscrit à une formation.
                   </p>
                 </div>

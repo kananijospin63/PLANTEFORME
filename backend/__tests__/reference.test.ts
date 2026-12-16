@@ -17,7 +17,7 @@ describe('isValidReference', () => {
     expect(isValidReference('CLUBAI-2026-001')).toBe(false)   // 3 chiffres
     expect(isValidReference('clubai-2026-0001')).toBe(false)  // minuscules
     expect(isValidReference('CLUBAI2026-0001')).toBe(false)   // pas de tiret
-    expect(isValidReference('CLUB AI-2026-0001')).toBe(false) // espace interdit
+    expect(isValidReference('CLUB AI ULBu-2026-0001')).toBe(false) // espace interdit
     expect(isValidReference('')).toBe(false)
     expect(isValidReference('ABC-2026-0001')).toBe(false)     // mauvais préfixe
   })

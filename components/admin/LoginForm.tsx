@@ -257,7 +257,7 @@ export default function LoginForm() {
       <div className="mt-8 pt-6" style={{ borderTop: '1px solid rgba(26,16,13,.1)' }}>
         <p className="flex items-start gap-2 text-[11px] leading-relaxed" style={{ color: 'rgba(26,16,13,.42)' }}>
           <ShieldCheck size={13} className="shrink-0 mt-0.5" aria-hidden="true" />
-          Accès strictement réservé à l’équipe CLUB AI. Les identifiants sont
+          Accès strictement réservé à l’équipe CLUB AI ULBu. Les identifiants sont
           fournis par l’administrateur.
         </p>
       </div>

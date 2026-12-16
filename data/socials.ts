@@ -1,5 +1,5 @@
 // ============================================================
-// CLUB AI — Réseaux sociaux et contacts publics
+// CLUB AI ULBu — Réseaux sociaux et contacts publics
 // ============================================================
 // Source unique côté frontend. Doit rester alignée sur
 // `backend/lib/make.ts` → CLUBAI_SOCIALS / CLUBAI_CONTACT.

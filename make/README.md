@@ -1,6 +1,6 @@
 # Automatisation des messages — Make
 
-Deux scénarios Make envoient les emails de la plateforme CLUB AI.
+Deux scénarios Make envoient les emails de la plateforme CLUB AI ULBu.
 
 | Scénario | Déclencheur | Modules | Email envoyé |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Les valeurs `REMPLACER_PAR_…` du blueprint sont des marqueurs, pas des secrets
 | Google Sheets | Spreadsheet / Sheet | Choisir le fichier et l'onglet |
 | HTTP (Gemini) | Header `x-goog-api-key` | Coller la clé Gemini |
 | Gmail | Connexion | Se connecter avec l'adresse expéditrice |
-| Gmail | `From` / `Name` | Adresse expéditrice + `CLUB AI` |
+| Gmail | `From` / `Name` | Adresse expéditrice + `CLUB AI ULBu` |
 
 **Les deux webhooks sont différents** : le backend les appelle séparément, un seul ne suffit pas.
 
@@ -71,7 +71,7 @@ Le fichier `inscriptions-modele.csv` contient la structure exacte attendue par l
 
 ### Import (3 clics)
 
-1. Ouvrir <https://sheets.new> → nommer le fichier `CLUB AI – Inscriptions 2026`
+1. Ouvrir <https://sheets.new> → nommer le fichier `CLUB AI ULBu – Inscriptions 2026`
 2. **Fichier → Importer → Importer un fichier** → glisser `inscriptions-modele.csv`
 3. Type de séparation : **Virgule** → **Importer les données**
 

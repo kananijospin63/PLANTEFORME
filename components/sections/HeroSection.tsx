@@ -10,7 +10,7 @@ const STATS = [
   { value:String(getAllFormations().length), label:'formations'  },
   { value:'80%',      label:'pratique'    },
   { value:'4h',       label:'par session' },
-  { value:'150K FBU', label:'prix unique' },
+  { value:'200K FBU', label:'prix unique' },
 ]
 
 export default function HeroSection() {

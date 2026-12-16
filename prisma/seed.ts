@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// CLUB AI — Seed de la base de données
+// CLUB AI ULBu — Seed de la base de données
 // ============================================================
 // Commande : npm run seed
 //
@@ -23,9 +23,9 @@ const LIEU = {
   pays: 'Burundi',
 }
 
-const PRIX = 150000
-const PRIX_AFFICHE = '150 000 FBU'
-const FORMATEUR = 'CLUB AI'
+const PRIX = 200000
+const PRIX_AFFICHE = '200 000 FBU'
+const FORMATEUR = 'CLUB AI ULBu'
 
 // ── Formations à insérer ──────────────────────────────────────
 
@@ -76,9 +76,9 @@ const formations = [
       },
     ],
     projetFinal: 'Projet final concret et directement réutilisable',
-    date: '01 – 05 DÉCEMBRE 2026',
-    heureDebut: '15H30',
-    heureFin: '19H30',
+    date: '15 – 20 FÉVRIER 2027',
+    heureDebut: '14H00',
+    heureFin: '18H00',
     statut: StatutFormation.ACTIVE,
   },
   {
@@ -128,9 +128,9 @@ const formations = [
     ],
     projetFinal:
       "Chaque participant identifie une tâche répétitive issue de son travail ou de son activité, et construit une automatisation fonctionnelle avec n8n ou avec Make.",
-    date: '08 – 12 DÉCEMBRE 2026',
-    heureDebut: '08H30',
-    heureFin: '12H00',
+    date: '08 – 13 FÉVRIER 2027',
+    heureDebut: '14H00',
+    heureFin: '18H00',
     statut: StatutFormation.ACTIVE,
   },
   {
@@ -174,9 +174,9 @@ const formations = [
     ],
     projetFinal:
       "Chaque participant choisit une activité réelle ou imaginaire et construit une stratégie complète assistée par IA : présentation du business, clients, marché, proposition de valeur, marketing, réseaux sociaux, vente, service client, productivité et automatisation.",
-    date: '08 – 12 DÉCEMBRE 2026',
-    heureDebut: '15H30',
-    heureFin: '18H30',
+    date: '15 – 20 FÉVRIER 2027',
+    heureDebut: '14H00',
+    heureFin: '18H00',
     statut: StatutFormation.ACTIVE,
   },
   {
@@ -226,9 +226,9 @@ const formations = [
     ],
     projetFinal:
       "Chaque participant développe une application web complète (de la conception au déploiement) avec l'IA comme copilote, et la présente lors de la soutenance finale.",
-    date: '14 – 19 DÉCEMBRE 2026',
-    heureDebut: '15H30',
-    heureFin: '18H30',
+    date: '08 – 13 FÉVRIER 2027',
+    heureDebut: '14H00',
+    heureFin: '18H00',
     statut: StatutFormation.ACTIVE,
   },
 ]
@@ -236,7 +236,7 @@ const formations = [
 // ── Seed principal ────────────────────────────────────────────
 
 async function main() {
-  console.log('\n▶ Seed CLUB AI — Démarrage\n')
+  console.log('\n▶ Seed CLUB AI ULBu — Démarrage\n')
 
   for (const f of formations) {
     const payload = {

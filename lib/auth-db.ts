@@ -67,7 +67,7 @@ export async function upsertAdmin(input: {
       passwordHash,
       name: input.name?.trim() || existing?.name || 'Administrateur',
       role: input.role ?? existing?.role ?? 'ADMIN',
-      poste: input.poste?.trim() || existing?.poste || 'Administrateur CLUB AI',
+      poste: input.poste?.trim() || existing?.poste || 'Administrateur CLUB AI ULBu',
       actif: true,
     },
     create: {
@@ -75,7 +75,7 @@ export async function upsertAdmin(input: {
       passwordHash,
       name: input.name?.trim() || 'Administrateur',
       role: input.role ?? 'ADMIN',
-      poste: input.poste?.trim() || 'Administrateur CLUB AI',
+      poste: input.poste?.trim() || 'Administrateur CLUB AI ULBu',
       actif: true,
     },
   })

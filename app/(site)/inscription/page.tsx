@@ -12,7 +12,7 @@ import { DATE_COMMUNE, CONTACTS } from '@/data/formations'
 
 export const metadata: Metadata = {
   title: 'Inscription aux formations IA',
-  description: `Inscrivez-vous aux formations en intelligence artificielle de CLUB AI à Bujumbura. Session du ${DATE_COMMUNE}.`,
+  description: `Inscrivez-vous aux formations en intelligence artificielle de CLUB AI ULBu à Bujumbura. Session du ${DATE_COMMUNE}.`,
   robots: { index: true, follow: true },
 }
 
@@ -29,8 +29,6 @@ export default function InscriptionPage() {
           style={{ background: 'radial-gradient(ellipse at 90% 20%, rgba(245,158,11,0.08) 0%, transparent 60%)' }}
           aria-hidden="true"
         />
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gold" aria-hidden="true" />
-
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="hero-pill mb-6 inline-flex">
@@ -78,7 +76,7 @@ export default function InscriptionPage() {
               <div className="bg-white rounded-2xl overflow-hidden shadow-card" style={{ border: '1px solid rgba(15,23,42,0.08)' }}>
                 <div className="bg-navy px-6 py-5">
                   <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-white/40 mb-1">Récapitulatif</p>
-                  <p className="text-xl font-bold text-white">150 000 FBU</p>
+                  <p className="text-xl font-bold text-white">200 000 FBU</p>
                   <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,.45)' }}>
                     par formation · places limitées
                   </p>

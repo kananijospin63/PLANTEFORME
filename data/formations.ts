@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// CLUB AI — Source de données centralisée des formations
+// CLUB AI ULBu — Source de données centralisée des formations
 // ============================================================
 // IMPORTANT : Toutes les informations sur les formations
 // proviennent UNIQUEMENT de cette source. Ne jamais dupliquer
@@ -21,14 +21,14 @@ export const LIEU_COMMUN: LieuFormation = {
 }
 
 /** Plage globale de la session — utilisée par le footer et les métadonnées. */
-export const DATE_COMMUNE    = '01 – 19 DÉCEMBRE 2026'
+export const DATE_COMMUNE    = '08 – 20 FÉVRIER 2027'
 /** Même plage, en casse normale, pour les phrases et les métadonnées SEO. */
-export const DATE_COMMUNE_LONG = '01 – 19 décembre 2026'
+export const DATE_COMMUNE_LONG = '08 – 20 février 2027'
 /** Version phrase, pour le footer. */
-export const PERIODE_GLOBALE = 'Du 01 au 19 décembre 2026'
-export const HORAIRE_COMMUN  = 'Matin & après-midi'
-export const PRIX_COMMUN     = '150 000 FBU'
-export const FORMATEUR_COMMUN = 'CLUB AI'
+export const PERIODE_GLOBALE = 'Du 08 au 20 février 2027'
+export const HORAIRE_COMMUN  = 'Après-midi'
+export const PRIX_COMMUN     = '200 000 FBU'
+export const FORMATEUR_COMMUN = 'CLUB AI ULBu'
 
 export const CONTACTS = {
   whatsapp: ['+257 79 49 08 06'],
@@ -91,9 +91,9 @@ export const FORMATIONS: Formation[] = [
       },
     ],
     projetFinal: 'Projet final concret et directement réutilisable',
-    date: '01 – 05 DÉCEMBRE 2026',
-    periode: 'Du 01 au 05 décembre 2026',
-    horaire: '15H30 – 19H30',
+    date: '15 – 20 FÉVRIER 2027',
+    periode: 'Du 15 au 20 février 2027',
+    horaire: '14H00 – 18H00',
     moment: 'apres-midi',
     lieu: LIEU_COMMUN,
     prix: PRIX_COMMUN,
@@ -156,10 +156,10 @@ export const FORMATIONS: Formation[] = [
     ],
     projetFinal:
       "Chaque participant identifie une tâche répétitive issue de son travail ou de son activité, et construit une automatisation fonctionnelle avec n8n ou avec Make.",
-    date: '08 – 12 DÉCEMBRE 2026',
-    periode: 'Du 08 au 12 décembre 2026',
-    horaire: '08H30 – 12H00',
-    moment: 'avant-midi',
+    date: '08 – 13 FÉVRIER 2027',
+    periode: 'Du 08 au 13 février 2027',
+    horaire: '14H00 – 18H00',
+    moment: 'apres-midi',
     lieu: LIEU_COMMUN,
     prix: PRIX_COMMUN,
     formateur: FORMATEUR_COMMUN,
@@ -215,9 +215,9 @@ export const FORMATIONS: Formation[] = [
     ],
     projetFinal:
       "Chaque participant choisit une activité réelle ou imaginaire et construit une stratégie complète assistée par IA : présentation du business, clients, marché, proposition de valeur, marketing, réseaux sociaux, vente, service client, productivité et automatisation.",
-    date: '08 – 12 DÉCEMBRE 2026',
-    periode: 'Du 08 au 12 décembre 2026',
-    horaire: '15H30 – 18H30',
+    date: '15 – 20 FÉVRIER 2027',
+    periode: 'Du 15 au 20 février 2027',
+    horaire: '14H00 – 18H00',
     moment: 'apres-midi',
     lieu: LIEU_COMMUN,
     prix: PRIX_COMMUN,
@@ -278,18 +278,18 @@ export const FORMATIONS: Formation[] = [
       },
     ],
     sessions: [
-      { numero: 1, titre: "Fondamentaux, Cadrage & Prompt Engineering pour le code", date: 'Lundi 14 décembre 2026',    horaire: '15H30 – 18H30' },
-      { numero: 2, titre: "UI/UX & Développement Frontend assisté par IA",           date: 'Mardi 15 décembre 2026',    horaire: '15H30 – 18H30' },
-      { numero: 3, titre: "Backend, API & Base de données avec l'IA",                date: 'Mercredi 16 décembre 2026', horaire: '15H30 – 18H30' },
-      { numero: 4, titre: "Qualité, Débogage, Tests & Sécurité",                     date: 'Jeudi 17 décembre 2026',    horaire: '15H30 – 18H30' },
-      { numero: 5, titre: "Intégration d'APIs IA & Automatisation des workflows",    date: 'Vendredi 18 décembre 2026', horaire: '15H30 – 18H30' },
-      { numero: 6, titre: 'Déploiement, Mise en production & Soutenance',            date: 'Samedi 19 décembre 2026',   horaire: '15H30 – 18H30' },
+      { numero: 1, titre: "Fondamentaux, Cadrage & Prompt Engineering pour le code", date: 'Lundi 08 février 2027',    horaire: '14H00 – 18H00' },
+      { numero: 2, titre: "UI/UX & Développement Frontend assisté par IA",           date: 'Mardi 09 février 2027',    horaire: '14H00 – 18H00' },
+      { numero: 3, titre: "Backend, API & Base de données avec l'IA",                date: 'Mercredi 10 février 2027', horaire: '14H00 – 18H00' },
+      { numero: 4, titre: "Qualité, Débogage, Tests & Sécurité",                     date: 'Jeudi 11 février 2027',    horaire: '14H00 – 18H00' },
+      { numero: 5, titre: "Intégration d'APIs IA & Automatisation des workflows",    date: 'Vendredi 12 février 2027', horaire: '14H00 – 18H00' },
+      { numero: 6, titre: 'Déploiement, Mise en production & Soutenance',            date: 'Samedi 13 février 2027',   horaire: '14H00 – 18H00' },
     ],
     projetFinal:
       "Chaque participant développe une application web complète (de la conception au déploiement) avec l'IA comme copilote, et la présente lors de la soutenance finale.",
-    date:      '14 – 19 DÉCEMBRE 2026',
-    periode:   'Du 14 au 19 décembre 2026',
-    horaire:   '15H30 – 18H30',
+    date:      '08 – 13 FÉVRIER 2027',
+    periode:   'Du 08 au 13 février 2027',
+    horaire:   '14H00 – 18H00',
     moment:    'apres-midi',
     lieu:      LIEU_COMMUN,
     prix:      PRIX_COMMUN,
