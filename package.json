@@ -15,7 +15,6 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "3": "^2.1.0",
     "@neondatabase/serverless": "^0.9.4",
     "@prisma/client": "^5.16.1",
     "lucide-react": "0.414.0",

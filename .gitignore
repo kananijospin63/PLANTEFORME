@@ -49,3 +49,5 @@ next-env.d.ts
 # Captures / scripts temporaires
 screenshot.js
 .neon
+cap_temp.js
+.playwright-mcp/
