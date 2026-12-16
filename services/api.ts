@@ -545,3 +545,55 @@ export async function validerInscription(
     }
   }
 }
+
+/**
+ * Renvoie l'email de confirmation d'une inscription déjà validée.
+ * Production : POST /api/inscriptions/[reference]/renvoyer
+ */
+export async function renvoyerConfirmation(
+  reference: string
+): Promise<ApiResponse<ValidationInscriptionResponse>> {
+  const ref = reference.trim().toUpperCase()
+
+  if (!/^CLUBAI-\d{4}-\d{4}$/.test(ref)) {
+    return { success: false, error: `La référence "${reference}" est invalide.` }
+  }
+
+  try {
+    const res = await fetch(
+      `${API_URL}/api/inscriptions/${encodeURIComponent(ref)}/renvoyer`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' } }
+    )
+
+    type RenvoyerResponse = {
+      success?: boolean
+      message?: string
+      data?: ValidationInscriptionResponse
+    }
+    let json: RenvoyerResponse | null = null
+    try {
+      json = (await res.json()) as RenvoyerResponse
+    } catch {
+      json = null
+    }
+
+    if (!res.ok) {
+      return {
+        success: false,
+        error: json?.message ?? `Le renvoi a échoué (code ${res.status}).`,
+      }
+    }
+
+    if (!json?.data) {
+      return { success: false, error: 'La réponse du serveur est incomplète.' }
+    }
+
+    return { success: true, data: json.data, message: json.message }
+  } catch (error) {
+    console.error('[renvoyerConfirmation]', error)
+    return {
+      success: false,
+      error: 'La connexion au serveur a échoué. Réessayez dans un instant.',
+    }
+  }
+}

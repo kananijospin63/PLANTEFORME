@@ -14,6 +14,7 @@ import {
   Phone,
   ChevronDown,
   Filter,
+  RefreshCw,
 } from 'lucide-react'
 import {
   FORMATION_OPTIONS,
@@ -23,7 +24,7 @@ import {
   type AdminInscription,
   type StatutInscription,
 } from '@/data/admin'
-import { validerInscription, getInscriptions } from '@/services/api'
+import { validerInscription, getInscriptions, renvoyerConfirmation } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -50,6 +51,28 @@ export default function AdminInscriptionsPage() {
   // Validation en cours (référence) + retour utilisateur après appel API
   const [validationEnCours, setValidationEnCours] = useState<string | null>(null)
   const [retour, setRetour] = useState<{ type: 'ok' | 'erreur'; texte: string } | null>(null)
+
+  /** Renvoie l'email de confirmation d'une inscription déjà validée. */
+  async function renvoyerEmail(row: AdminInscription) {
+    if (validationEnCours) return
+    setValidationEnCours(row.reference)
+    setRetour(null)
+
+    const res = await renvoyerConfirmation(row.reference)
+
+    setRetour(
+      res.success && res.data?.make.success
+        ? { type: 'ok', texte: `${row.prenom} ${row.nom} — email de confirmation renvoyé.` }
+        : {
+            type: 'erreur',
+            texte:
+              res.data?.make.error ??
+              res.error ??
+              "L'email n'a pas pu être renvoyé.",
+          }
+    )
+    setValidationEnCours(null)
+  }
 
   // Pré-filtrer depuis l'URL : /admin/inscriptions?formation=<slug>
   // (lien « Voir les inscrits » du catalogue). Le slug est validé pour
@@ -419,6 +442,19 @@ export default function AdminInscriptionsPage() {
                             <Check size={14} />
                           </button>
                         )}
+                        {row.statut === 'CONFIRMEE' && (
+                          <button
+                            type="button"
+                            onClick={() => renvoyerEmail(row)}
+                            disabled={validationEnCours === row.reference}
+                            title="Renvoyer l’email de confirmation"
+                            aria-label={`Renvoyer l’email de confirmation à ${row.prenom} ${row.nom}`}
+                            className="p-1.5 rounded-lg transition-colors hover:bg-[rgba(174,88,55,.1)] disabled:opacity-40 disabled:cursor-wait"
+                            style={{ color: 'var(--copper)' }}
+                          >
+                            <RefreshCw size={14} />
+                          </button>
+                        )}
                         {row.statut !== 'ANNULEE' && (
                           <button
                             type="button"
@@ -486,7 +522,7 @@ export default function AdminInscriptionsPage() {
           <span>
             {filtrees.length} inscription{filtrees.length > 1 ? 's' : ''} affichée{filtrees.length > 1 ? 's' : ''} sur {rows.length}
           </span>
-          <span>Données de démonstration</span>
+          <span>Données réelles — Neon</span>
         </div>
       </div>
     </div>

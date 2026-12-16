@@ -219,7 +219,8 @@ export interface ValidationInscriptionResult {
  * CONFIRMEE est déjà persisté et l'admin peut réessayer plus tard.
  */
 export async function validerInscription(
-  reference: string
+  reference: string,
+  options: { force?: boolean } = {}
 ): Promise<ValidationInscriptionResult> {
 
   const inscription = await prisma.inscription.findUnique({
@@ -231,8 +232,12 @@ export async function validerInscription(
     throw new InscriptionNotFoundError(reference)
   }
 
-  // ── Déjà confirmée : rien à envoyer ──────────────────────
-  if (inscription.statut === 'CONFIRMEE') {
+  const dejaConfirmee = inscription.statut === 'CONFIRMEE'
+
+  // ── Déjà confirmée sans force : rien à envoyer ───────────
+  // `force` permet de renvoyer l'email quand le webhook Make
+  // n'était pas configuré au moment de la première validation.
+  if (dejaConfirmee && !options.force) {
     logger.info('Inscription deja confirmee — email non renvoye', { reference })
     return {
       reference,
@@ -242,13 +247,17 @@ export async function validerInscription(
     }
   }
 
-  // ── 1. Persister la validation ───────────────────────────
-  const updated = await prisma.inscription.update({
-    where: { reference },
-    data:  { statut: 'CONFIRMEE' },
-  })
+  // ── 1. Persister la validation (ou reprendre le statut) ──
+  const updated = dejaConfirmee
+    ? inscription
+    : await prisma.inscription.update({
+        where: { reference },
+        data:  { statut: 'CONFIRMEE' },
+      })
 
-  logger.info('Inscription confirmee', { reference })
+  logger.info(options.force && dejaConfirmee
+    ? 'Renvoi force de l email de confirmation'
+    : 'Inscription confirmee', { reference })
 
   // ── 2. Construire le payload de confirmation ─────────────
   const { participant, formation } = inscription
@@ -304,6 +313,37 @@ export async function validerInscription(
       error:   make.error,
     },
   }
+}
+
+/**
+ * Renvoie l'email de confirmation d'une inscription déjà validée.
+ *
+ * Utile quand Make n'était pas configuré lors de la validation initiale :
+ * le statut CONFIRMEE reste en base, seul l'envoi est réessayé.
+ */
+export async function renvoyerConfirmation(
+  reference: string
+): Promise<ValidationInscriptionResult> {
+  const inscription = await prisma.inscription.findUnique({
+    where:   { reference },
+    include: { formation: true, participant: true },
+  })
+
+  if (!inscription) {
+    throw new InscriptionNotFoundError(reference)
+  }
+
+  if (inscription.statut !== 'CONFIRMEE') {
+    logger.warn('Renvoi ignore — inscription pas encore confirmee', { reference })
+    return {
+      reference,
+      statut:        'CONFIRMEE',
+      dejaConfirmee: false,
+      make:          { success: false, error: 'Inscription non confirmée.' },
+    }
+  }
+
+  return validerInscription(reference, { force: true })
 }
 
 // ── Lecture des inscriptions (espace admin) ───────────────────
