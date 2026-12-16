@@ -3,7 +3,7 @@
 // ============================================================
 
 import Link from 'next/link'
-import { MapPin, MessageCircle, Calendar, Clock, Zap, ArrowRight } from 'lucide-react'
+import { MapPin, MessageCircle, Calendar, Clock, Zap, ArrowRight, Lock } from 'lucide-react'
 import { DATE_COMMUNE, PERIODE_GLOBALE, HORAIRE_COMMUN, LIEU_COMMUN, CONTACTS } from '@/data/formations'
 
 const NAV = {
@@ -26,6 +26,7 @@ const S = {
   espressoL:  '#2e130a',
   gold:       'var(--gold)',
   copper:     'var(--copper)',
+  rose:       'linear-gradient(135deg, #fda4af, #e11d48)',
   cream:      '#fff4e8',
   creamMuted: 'rgba(255,244,232,.45)',
   creamSubtle:'rgba(255,244,232,.2)',
@@ -47,14 +48,24 @@ export default function Footer() {
                 Prochaine session — <span style={{ color: S.gold, fontFamily: 'var(--font-unbounded)', fontSize: 13 }}>{DATE_COMMUNE}</span>
               </span>
             </div>
-            <Link
-              href="/inscription"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-px"
-              style={{ fontFamily: 'var(--font-unbounded)', background: `linear-gradient(135deg,${S.gold},${S.copper})`, color: S.espresso, boxShadow: `0 2px 10px rgba(174,88,55,.4)` }}
-            >
-              Réserver ma place
-              <ArrowRight size={13} />
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/connexion"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-px"
+                style={{ fontFamily: 'var(--font-unbounded)', background: S.rose, color: '#1a100d', boxShadow: '0 2px 10px rgba(225,29,72,.35)' }}
+              >
+                <Lock size={13} aria-hidden="true" />
+                Espace admin
+              </Link>
+              <Link
+                href="/inscription"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-px"
+                style={{ fontFamily: 'var(--font-unbounded)', background: S.rose, color: '#1a100d', boxShadow: '0 2px 10px rgba(225,29,72,.35)' }}
+              >
+                Réserver ma place
+                <ArrowRight size={13} />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

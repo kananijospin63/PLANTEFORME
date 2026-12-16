@@ -7,7 +7,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Zap, Lock } from 'lucide-react'
+import { Menu, X, Zap, UserPlus } from 'lucide-react'
 
 const NAV_ITEMS = [
   { label: 'Accueil',    href: '/'          },
@@ -118,10 +118,10 @@ export default function Header() {
             })}
           </nav>
 
-          {/* ── CTA desktop — accès réservé à l'administration ── */}
+          {/* ── CTA desktop — inscription ── */}
           <div className="hidden md:flex items-center">
             <Link
-              href="/connexion"
+              href="/inscription"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-[220ms] hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
               style={{
                 fontFamily: 'var(--font-unbounded)',
@@ -132,8 +132,8 @@ export default function Header() {
                 boxShadow:  '0 2px 12px rgba(174,88,55,.45)',
               }}
             >
-              <Lock size={13} aria-hidden="true" />
-              Espace admin
+              <UserPlus size={13} aria-hidden="true" />
+              S&apos;inscrire
             </Link>
           </div>
 
@@ -191,7 +191,7 @@ export default function Header() {
 
           <div className="mt-4 pt-5" style={{ borderTop: '1px solid rgba(255,244,232,.08)' }}>
             <Link
-              href="/connexion"
+              href="/inscription"
               className="flex items-center justify-center gap-2 py-4 rounded-2xl text-base font-bold transition-all hover:-translate-y-px"
               style={{
                 fontFamily: 'var(--font-unbounded)',
@@ -200,8 +200,8 @@ export default function Header() {
                 boxShadow:  '0 4px 20px rgba(174,88,55,.5)',
               }}
             >
-              <Lock size={16} aria-hidden="true" />
-              Espace admin
+              <UserPlus size={16} aria-hidden="true" />
+              S&apos;inscrire
             </Link>
           </div>
 
