@@ -209,7 +209,7 @@ export default function Header() {
             <p className="text-[10px] font-bold tracking-widest uppercase mb-3" style={{ color: 'rgba(255,244,232,.3)' }}>
               Contact rapide
             </p>
-            {['+257 77 165741', '+257 79 49 08 06'].map(num => (
+            {['+257 79 49 08 06'].map(num => (
               <a
                 key={num}
                 href={`https://wa.me/${num.replace(/\s+/g,'').replace('+','')}`}

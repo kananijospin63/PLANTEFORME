@@ -35,4 +35,4 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ]
 
 /** Lien WhatsApp direct (fallback si aucun groupe n'est configuré). */
-export const WHATSAPP_CONTACT = 'https://wa.me/25777165741'
+export const WHATSAPP_CONTACT = 'https://wa.me/25779490806'

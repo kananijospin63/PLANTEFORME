@@ -243,8 +243,8 @@ const CLUBAI_SOCIALS = {
 // ── Contacts CLUB AI ───────────────────────────────────────
 
 const CLUBAI_CONTACT = {
-  email:     'clubai@gmail.com',
-  whatsapp1: '+257 77 165741',
+  email:     'jovimcode@gmail.com',
+  whatsapp1: '+257 79 49 08 06',
   whatsapp2: '+257 79 49 08 06',
   site:      process.env.NEXT_PUBLIC_APP_URL ?? 'https://club-ai.com',
 }

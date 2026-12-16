@@ -163,9 +163,9 @@ export default function SuccessMessage({ data }: { data: SuccessPageData }) {
         {/* Contact */}
         <p className="text-center text-xs text-surface-400 mt-8 leading-relaxed">
           Pour toute question :{' '}
-          <a href="https://wa.me/25777165741" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/25779490806" target="_blank" rel="noopener noreferrer"
             className="text-gold font-semibold hover:text-gold-dark transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold rounded">
-            +257 77 165741
+            +257 79 49 08 06
           </a>
         </p>
       </div>

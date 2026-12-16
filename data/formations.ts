@@ -31,7 +31,7 @@ export const PRIX_COMMUN     = '150 000 FBU'
 export const FORMATEUR_COMMUN = 'CLUB AI'
 
 export const CONTACTS = {
-  whatsapp: ['+257 77 165741', '+257 79 49 08 06'],
+  whatsapp: ['+257 79 49 08 06'],
   label: 'WhatsApp',
 }
 

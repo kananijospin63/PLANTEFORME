@@ -142,14 +142,14 @@ function buildConfirmationHtml(data: ConfirmationEmailData): string {
       <p class="note">
         Conservez cette référence pour tout suivi de votre inscription.<br />
         Pour toute question, contactez-nous sur WhatsApp :<br />
-        <strong>+257 77 165741</strong> ou <strong>+257 79 49 08 06</strong>
+        <strong>+257 79 49 08 06</strong>
       </p>
     </div>
 
     <div class="footer">
       <p>
         CLUB AI · Bujumbura, Burundi ·
-        <a href="https://wa.me/25777165741">WhatsApp</a>
+        <a href="https://wa.me/25779490806">WhatsApp</a>
       </p>
     </div>
   </div>
@@ -179,7 +179,7 @@ Prix      : ${data.prix}
 
 Conservez cette référence pour tout suivi.
 
-Contact : +257 77 165741 | +257 79 49 08 06 (WhatsApp)
+Contact : +257 79 49 08 06 (WhatsApp)
 
 CLUB AI · Bujumbura, Burundi
   `.trim()

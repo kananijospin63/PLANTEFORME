@@ -20,7 +20,7 @@ import {
 
 const reference =
   process.argv[2] ?? `CLUBAI-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`
-const email = process.argv[3] ?? 'clubai@gmail.com'
+const email = process.argv[3] ?? 'jovimcode@gmail.com'
 
 async function main(): Promise<void> {
   if (!isMakeConfigured()) {
@@ -33,7 +33,7 @@ async function main(): Promise<void> {
     nom:           'Test',
     prenom:        'Verification',
     email,
-    telephone:     '+257 77 165741',
+    telephone:     '+257 79 49 08 06',
     fonction:      'Testeur',
     entreprise:    'CLUB AI',
     niveauIA:      'DEBUTANT',
