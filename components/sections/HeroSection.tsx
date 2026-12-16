@@ -4,6 +4,7 @@
 
 import { ArrowRight, CheckCircle } from 'lucide-react'
 import Button from '@/components/ui/Button'
+import LimitedPlacesNotice from '@/components/ui/LimitedPlacesNotice'
 import { DATE_COMMUNE, LIEU_COMMUN, getAllFormations } from '@/data/formations'
 
 const STATS = [
@@ -82,6 +83,9 @@ export default function HeroSection() {
               <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background:'var(--gold)' }} />
               {DATE_COMMUNE} · {LIEU_COMMUN.ville}
             </div>
+
+            {/* Places limitées — compteur animé jusqu'à 10 */}
+            <LimitedPlacesNotice />
 
             {/* Label */}
             <p className="label-upper mb-4 animate-slide-up-1">

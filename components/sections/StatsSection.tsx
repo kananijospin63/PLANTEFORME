@@ -3,6 +3,7 @@
 // ============================================================
 
 import SectionTitle from '@/components/ui/SectionTitle'
+import StatsGrid from '@/components/sections/StatsGrid'
 import { getAllFormations } from '@/data/formations'
 
 const STATS = [
@@ -44,56 +45,7 @@ export default function StatsSection() {
           />
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-          {STATS.map((s,i) => (
-            <div
-              key={s.label}
-              className="stat-card rounded-2xl p-6 animate-slide-up"
-              style={{
-                background:  s.accent ? 'rgba(239,201,140,.22)' : '#ffffff',
-                border:      s.accent ? '1px solid rgba(174,88,55,.22)' : '1px solid rgba(26,16,13,.08)',
-                animationDelay: `${i*.07}s`,
-                cursor:'default',
-                boxShadow: s.accent ? '0 8px 24px rgba(174,88,55,.12)' : '0 1px 2px rgba(26,16,13,.04)',
-              }}
-            >
-              <div className="mb-3">
-                <span
-                  className="font-black tracking-tight leading-none"
-                  style={{
-                    fontFamily: 'var(--font-unbounded)',
-                    fontSize:   'clamp(2rem,4vw,3rem)',
-                    color:      s.accent ? 'var(--copper)' : '#1a100d',
-                  }}
-                  aria-label={`${s.value} ${s.label}`}
-                >
-                  {s.value}
-                </span>
-              </div>
-
-              <p
-                className="text-[10px] font-bold tracking-widest uppercase mb-2.5"
-                style={{ color: s.accent ? 'rgba(174,88,55,.75)' : 'rgba(26,16,13,.45)' }}
-              >
-                {s.label}
-              </p>
-
-              {/* Barre de progression */}
-              {s.progress !== null && (
-                <div className="h-0.5 rounded-full mb-2.5" style={{ background:'rgba(26,16,13,.08)' }}>
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width:`${s.progress}%`, background: s.accent ? 'linear-gradient(90deg,var(--gold),var(--copper))' : 'rgba(26,16,13,.25)' }}
-                  />
-                </div>
-              )}
-
-              <p className="text-xs leading-relaxed hidden md:block" style={{ color:'rgba(26,16,13,.5)' }}>
-                {s.description}
-              </p>
-            </div>
-          ))}
-        </div>
+        <StatsGrid stats={STATS} />
 
         <p className="mt-8 text-xs text-center" style={{ color:'rgba(26,16,13,.35)' }}>
           Une approche pédagogique conçue pour produire des résultats immédiats.

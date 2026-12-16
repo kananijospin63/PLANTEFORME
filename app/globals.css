@@ -91,6 +91,10 @@
   0%,100% { box-shadow:0 0 0 0 rgba(239,201,140,.4) }
   50%     { box-shadow:0 0 0 8px rgba(239,201,140,0) }
 }
+@keyframes limitedGlow {
+  0%,100% { box-shadow:0 0 0 0 rgb(var(--gold-rgb) / .16), inset 0 0 0 1px rgb(var(--gold-rgb) / .25) }
+  50%     { box-shadow:0 0 24px 1px rgb(var(--gold-rgb) / .28), inset 0 0 0 1px rgb(var(--gold-rgb) / .55) }
+}
 @keyframes spin { from { transform:rotate(0) } to { transform:rotate(360deg) } }
 
 /* ── reduced-motion ── */
@@ -211,6 +215,13 @@
     background: linear-gradient(90deg, transparent 0%, rgba(239,201,140,.15) 50%, transparent 100%);
     background-size:200% 100%;
     animation: shimmer 1.8s infinite;
+  }
+
+  /* Bandeau « places limitées » du hero */
+  .limited-places {
+    background: rgba(255,244,232,.055);
+    border: 1px solid rgb(var(--gold-rgb) / .32);
+    animation: slideUp .45s ease-out both, limitedGlow 2.4s ease-in-out infinite;
   }
 
   /* Animations d'entrée */
