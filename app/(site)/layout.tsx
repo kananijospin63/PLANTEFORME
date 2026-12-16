@@ -5,7 +5,6 @@
 
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import ThemePicker from '@/components/ui/ThemePicker'
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -15,7 +14,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
-      <ThemePicker />
     </>
   )
 }

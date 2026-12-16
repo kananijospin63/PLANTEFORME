@@ -16,16 +16,16 @@
      par next/font (voir app/layout.tsx). Ne pas les redéfinir ici :
      cela écraserait les polices auto-hébergées. */
 
-  /* Palette Espresso */
+  /* Palette — accent Rose (thème fixe, sélecteur retiré) */
   --espresso:        #1a100d;
   --espresso-light:  #2e130a;
   --espresso-mid:    #3d1f12;
-  --gold:            #efc98c;
-  --gold-rgb:        239 201 140;
+  --gold:            #fda4af;
+  --gold-rgb:        253 164 175;
   --gold-light:      #f7e4c0;
-  --gold-dark:       #d8a267;
-  --copper:          #ae5837;
-  --copper-rgb:      174 88 55;
+  --gold-dark:       #e11d48;
+  --copper:          #e11d48;
+  --copper-rgb:      225 29 72;
   --copper-light:    #c97a52;
   --cream:           #fff4e8;
   --cream-dark:      #f4eee5;
@@ -155,16 +155,10 @@
     color: var(--espresso);
   }
 
-  /* Scrollbar espresso/or */
-  ::-webkit-scrollbar { width:5px; height:5px }
-  ::-webkit-scrollbar-track { background:transparent }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(174,88,55,.35);
-    border-radius:999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(var(--gold),var(--copper));
-  }
+  /* Barre de défilement masquée (le défilement reste actif) */
+  html, body { scrollbar-width:none; -ms-overflow-style:none }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0 }
+  *::-webkit-scrollbar { display:none; width:0; height:0 }
 }
 
 /* ── Utilities ── */
