@@ -21,7 +21,6 @@ export default function ContactPage() {
       <section style={{ background:S.espresso, paddingTop:'7rem', paddingBottom:'4rem', position:'relative', overflow:'hidden' }}>
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage:'radial-gradient(circle, rgba(239,201,140,.8) 1px, transparent 1px)', backgroundSize:'28px 28px' }} aria-hidden="true" />
         <div className="absolute top-0 right-0 w-1/2 h-full pointer-events-none" style={{ background:'radial-gradient(ellipse at 90% 20%, rgba(174,88,55,.15) 0%, transparent 60%)' }} aria-hidden="true" />
-        <div className="absolute left-0 top-0 bottom-0 w-0.5" style={{ background:`linear-gradient(to bottom, transparent, ${S.gold}, transparent)` }} aria-hidden="true" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">

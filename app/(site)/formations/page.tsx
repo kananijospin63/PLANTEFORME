@@ -39,8 +39,6 @@ export default function FormationsPage() {
           style={{ background: 'radial-gradient(ellipse at 90% 20%, rgba(245,158,11,0.07) 0%, transparent 60%)' }}
           aria-hidden="true"
         />
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gold" aria-hidden="true" />
-
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <div className="hero-pill mb-6 inline-flex">
