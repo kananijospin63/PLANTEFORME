@@ -10,7 +10,7 @@ export type StatItem = {
   progress: number | null
 }
 
-const DUREE_MS = 900
+const DUREE_MS = 2200
 
 export default function StatsGrid({ stats }: { stats: StatItem[] }) {
   const [animated, setAnimated] = useState<Record<string, number>>({})
@@ -41,7 +41,7 @@ export default function StatsGrid({ stats }: { stats: StatItem[] }) {
   }, [stats])
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+    <div className="stats-3d-grid grid grid-cols-2 lg:grid-cols-5 gap-3">
       {stats.map((s, i) => {
         const estPourcentage = s.progress !== null
         const valeur = estPourcentage ? animated[s.label] ?? 0 : null
@@ -49,9 +49,9 @@ export default function StatsGrid({ stats }: { stats: StatItem[] }) {
         return (
           <div
             key={s.label}
-            className="stat-card rounded-2xl p-6 animate-slide-up"
+            className="stat-card stat-3d rounded-2xl p-6"
             style={{
-              background:  s.accent ? 'rgba(239,201,140,.22)' : '#ffffff',
+              background:  s.accent ? '#f3e6d1' : '#ffffff',
               border:      s.accent ? '1px solid rgba(174,88,55,.22)' : '1px solid rgba(26,16,13,.08)',
               animationDelay: `${i * .07}s`,
               cursor: 'default',

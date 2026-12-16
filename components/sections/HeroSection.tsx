@@ -84,9 +84,6 @@ export default function HeroSection() {
               {DATE_COMMUNE} · {LIEU_COMMUN.ville}
             </div>
 
-            {/* Places limitées — compteur animé jusqu'à 10 */}
-            <LimitedPlacesNotice />
-
             {/* Label */}
             <p className="label-upper mb-4 animate-slide-up-1">
               Formations en Intelligence Artificielle
@@ -170,6 +167,11 @@ export default function HeroSection() {
                   </div>
                 ))}
               </div>
+            </div>
+
+            {/* Places limitées — sous les chiffres */}
+            <div className="mt-6">
+              <LimitedPlacesNotice />
             </div>
           </div>
         </div>

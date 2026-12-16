@@ -2,37 +2,66 @@
 
 import { useEffect, useState } from 'react'
 
-const CAPACITE = 10
-const DUREE_MS = 1000
+const PHRASE = '10 personnes maximum par formation'
+const PAUSE_APRES_ECRITURE = 1700
+const PAUSE_APRES_EFFACEMENT = 650
+const VITESSE_FRAPPE = 90
+const DUREE_EFFACEMENT = 45
 
 /**
- * Petit bandeau animé du hero : le compteur monte rapidement jusqu'à 10
- * pour montrer que chaque formation est limitée à 10 personnes.
+ * Bandeau du hero : la phrase s'écrit lettre par lettre puis s'efface,
+ * puis recommence — comme quelqu'un qui tape au clavier.
  */
 export default function LimitedPlacesNotice() {
-  const [count, setCount] = useState(0)
+  const [visible, setVisible] = useState('')
 
   useEffect(() => {
-    let frame = 0
-    const debut = performance.now()
-
-    const animer = (maintenant: number) => {
-      const progression = Math.min(1, (maintenant - debut) / DUREE_MS)
-      // ease-out cubic : démarrage rapide, arrivée douce sur la valeur finale
-      const ease = 1 - Math.pow(1 - progression, 3)
-      setCount(Math.round(ease * CAPACITE))
-      if (progression < 1) frame = requestAnimationFrame(animer)
+    // Respecte le réglage système « réduire les animations »
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(PHRASE)
+      return
     }
 
-    frame = requestAnimationFrame(animer)
-    return () => cancelAnimationFrame(frame)
+    let timer: ReturnType<typeof setTimeout>
+    let index = 0
+    let efface = false
+
+    const etape = () => {
+      if (!efface) {
+        index += 1
+        setVisible(PHRASE.slice(0, index))
+        if (index >= PHRASE.length) {
+          effacer()
+          return
+        }
+        timer = setTimeout(etape, VITESSE_FRAPPE)
+        return
+      }
+
+      index -= 1
+      setVisible(PHRASE.slice(0, index))
+      if (index <= 0) {
+        efface = false
+        timer = setTimeout(etape, PAUSE_APRES_EFFACEMENT)
+        return
+      }
+      timer = setTimeout(etape, DUREE_EFFACEMENT)
+    }
+
+    const effacer = () => {
+      efface = true
+      timer = setTimeout(etape, PAUSE_APRES_ECRITURE)
+    }
+
+    timer = setTimeout(etape, 500)
+    return () => clearTimeout(timer)
   }, [])
 
   return (
     <div
       className="limited-places inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl px-4 py-2.5"
       role="status"
-      aria-live="polite"
+      aria-label={`Places limitées — ${PHRASE}`}
     >
       <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
         <span
@@ -48,6 +77,7 @@ export default function LimitedPlacesNotice() {
       <span
         className="text-[10px] font-bold uppercase tracking-[0.18em]"
         style={{ color: 'var(--gold)' }}
+        aria-hidden="true"
       >
         Places limitées
       </span>
@@ -58,28 +88,27 @@ export default function LimitedPlacesNotice() {
         aria-hidden="true"
       />
 
-      <span className="flex items-center gap-1.5 text-sm" style={{ color: '#fff4e8' }}>
-        <span
-          className="font-black tabular-nums leading-none"
-          style={{ fontFamily: 'var(--font-unbounded)', color: 'var(--gold)' }}
-        >
-          {count}
+      {/* Texte écrit/effacé : la version invisible garde la largeur stable */}
+      <span className="relative inline-flex items-center text-sm" aria-hidden="true">
+        <span className="invisible whitespace-nowrap" style={{ color: 'rgba(255,244,232,.6)' }}>
+          {PHRASE}
         </span>
-        <span style={{ color: 'rgba(255,244,232,.6)' }}>
-          personnes maximum par formation
+        <span
+          className="absolute left-0 top-0 whitespace-nowrap"
+          style={{ color: 'rgba(255,244,232,.6)' }}
+        >
+          {visible}
+          <span className="typing-caret" style={{ color: 'var(--gold)' }}>|</span>
         </span>
       </span>
 
-      {/* Petites pastilles qui s'allument au rythme du compteur */}
+      {/* Pastilles décoratives, toutes allumées */}
       <span className="hidden md:flex items-center gap-1" aria-hidden="true">
-        {Array.from({ length: CAPACITE }, (_, i) => (
+        {Array.from({ length: 10 }, (_, i) => (
           <span
             key={i}
-            className="h-1.5 w-1.5 rounded-full transition-all duration-200"
-            style={{
-              background: i < count ? 'var(--gold)' : 'rgba(255,244,232,.16)',
-              transform: i < count ? 'scale(1)' : 'scale(.8)',
-            }}
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: 'var(--gold)' }}
           />
         ))}
       </span>
