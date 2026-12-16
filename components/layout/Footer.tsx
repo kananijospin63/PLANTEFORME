@@ -23,6 +23,7 @@ const NAV = {
 
 const S = {
   espresso:   '#1c1310',
+  bgDark:     'rgb(35, 80, 27)',
   espressoL:  '#2e130a',
   gold:       'var(--gold)',
   copper:     'var(--copper)',
@@ -35,10 +36,10 @@ const S = {
 
 export default function Footer() {
   return (
-    <footer style={{ background: S.espresso, color: S.cream }} role="contentinfo">
+    <footer style={{ background: S.bgDark, color: S.cream }} role="contentinfo">
 
       {/* ── Bandeau session ── */}
-      <div style={{ background: `linear-gradient(90deg, ${S.espresso}, ${S.espressoL}, ${S.espresso})`, borderBottom: `1px solid ${S.goldBorder}` }}>
+      <div style={{ background: `linear-gradient(90deg, ${S.bgDark}, ${S.espressoL}, ${S.bgDark})`, borderBottom: `1px solid ${S.goldBorder}` }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3">
