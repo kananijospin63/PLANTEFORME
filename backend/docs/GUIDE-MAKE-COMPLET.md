@@ -526,8 +526,8 @@ curl -X POST "https://hook.eu1.make.com/VOTRE_URL" \
       "heure": "15H30 – 19H30",
       "heureDebut": "15H30",
       "heureFin": "19H30",
-      "lieu": "Centre CEPRODILUC, Bujumbura",
-      "lieuNom": "Centre CEPRODILUC",
+      "lieu": "Centre CEPRODILIC, Bujumbura",
+      "lieuNom": "Centre CEPRODILIC",
       "lieuVille": "Bujumbura",
       "prix": "200 000 FBU"
     },
@@ -545,7 +545,7 @@ curl -X POST "https://hook.eu1.make.com/VOTRE_URL" \
       "formation": "MAÎTRISER CHATGPT, GEMINI & CLAUDE ET CRÉER DES VIDÉOS AVEC L'IA",
       "dateFormation": "01 – 05 DÉCEMBRE 2026",
       "heure": "15H30 – 19H30",
-      "lieu": "Centre CEPRODILUC, Bujumbura",
+      "lieu": "Centre CEPRODILIC, Bujumbura",
       "prix": "200 000 FBU",
       "motivation": "Je veux apprendre l IA pour tester.",
       "statut": "EN ATTENTE"

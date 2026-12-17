@@ -8,6 +8,7 @@ import React, { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, UserPlus } from 'lucide-react'
+import { CONTACTS } from '@/data/formations'
 
 const NAV_ITEMS = [
   { label: 'Accueil',    href: '/'          },
@@ -199,7 +200,7 @@ export default function Header() {
             <p className="text-[10px] font-bold tracking-widest uppercase mb-3" style={{ color: 'rgba(255,244,232,.3)' }}>
               Contact rapide
             </p>
-            {['+257 79 49 08 06'].map(num => (
+            {CONTACTS.whatsapp.map(num => (
               <a
                 key={num}
                 href={`https://wa.me/${num.replace(/\s+/g,'').replace('+','')}`}

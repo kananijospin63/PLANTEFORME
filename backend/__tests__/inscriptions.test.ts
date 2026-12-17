@@ -72,7 +72,7 @@ const MOCK_FORMATION = {
   date: '05 OCTOBRE 2026',
   heureDebut: '14H00',
   heureFin: '17H00',
-  lieu: { nom: 'Centre CEPRODILUC', adresse: 'Centre-ville', ville: 'Bujumbura', pays: 'Burundi' },
+  lieu: { nom: 'Centre CEPRODILIC', adresse: 'Centre-ville', ville: 'Bujumbura', pays: 'Burundi' },
   prix: 200000,
   prixAffiche: '200 000 FBU',
   formateur: 'CLUB AI ULBu',

@@ -305,7 +305,7 @@ export default function AdminShell({
               {titre}
             </h1>
             <p className="text-[11px] hidden sm:block" style={{ color: 'rgba(26,16,13,.45)' }}>
-              Session du 08 – 20 février 2027 · Centre CEPRODILUC
+              Session du 08 – 20 février 2027 · Centre CEPRODILIC
             </p>
           </div>
 

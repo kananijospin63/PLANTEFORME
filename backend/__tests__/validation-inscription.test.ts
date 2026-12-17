@@ -78,7 +78,7 @@ function makeInscription(statut: 'EN_ATTENTE' | 'CONFIRMEE' = 'EN_ATTENTE') {
       date:         '15 – 20 FÉVRIER 2027',
       heureDebut:   '15H30',
       heureFin:     '19H30',
-      lieu:         { nom: 'Centre CEPRODILUC', adresse: 'Centre-ville', ville: 'Bujumbura', pays: 'Burundi' },
+      lieu:         { nom: 'Centre CEPRODILIC', adresse: 'Centre-ville', ville: 'Bujumbura', pays: 'Burundi' },
       prixAffiche:  '200 000 FBU',
       statut:       'ACTIVE',
       createdAt,
@@ -119,7 +119,7 @@ describe('validerInscription', () => {
     const payloadParams = mockBuild.mock.calls[0][0]
     expect(payloadParams.reference).toBe(REFERENCE)
     expect(payloadParams.formationSlug).toBe('maitriser-chatgpt-gemini-claude')
-    expect(payloadParams.lieuNom).toBe('Centre CEPRODILUC')
+    expect(payloadParams.lieuNom).toBe('Centre CEPRODILIC')
     expect(payloadParams.entreprise).toBe('ACME')
     expect(payloadParams.confirmeeAt).toBe('2026-11-24T10:00:00.000Z')
 

@@ -437,7 +437,7 @@ export default function AdminDashboardPage() {
               Prochaine session — 08 au 20 février 2027
             </p>
             <p className="text-[11.5px]" style={{ color: 'rgba(26,16,13,.45)' }}>
-              Centre CEPRODILUC, Bujumbura · 15h00 – 19h00 · 4 formations
+              Centre CEPRODILIC, Bujumbura · 15h00 – 19h00 · 4 formations
             </p>
           </div>
         </div>

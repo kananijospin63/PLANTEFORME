@@ -42,7 +42,7 @@ async function main(): Promise<void> {
     date:          '15 – 20 FÉVRIER 2027',
     heureDebut:    '15H30',
     heureFin:      '19H30',
-    lieuNom:       'Centre CEPRODILUC',
+    lieuNom:       'Centre CEPRODILIC',
     lieuVille:     'Bujumbura',
     prix:          '200 000 FBU',
     motivation:    "Test technique de l'automatisation Make.",

@@ -32,12 +32,6 @@ export default function FormationHero({ formation }: { formation: Formation }) {
         style={{ background: 'radial-gradient(ellipse at 90% 20%, rgba(239,201,140,.07) 0%, transparent 60%)' }}
         aria-hidden="true"
       />
-      {/* Bordure Gold gauche */}
-      <div
-        className="absolute left-0 top-0 bottom-0 w-1 bg-gold"
-        aria-hidden="true"
-      />
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Fil d'Ariane */}
         <nav aria-label="Fil d'Ariane" className="flex items-center gap-1.5 text-xs text-white/40 mb-8 flex-wrap">

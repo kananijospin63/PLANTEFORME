@@ -52,7 +52,7 @@ export interface MakeRegistrationPayload {
     heure:         string   // '14H00 – 17H00'
     heureDebut:    string   // '14H00'
     heureFin:      string   // '17H00'
-    lieu:          string   // 'Centre CEPRODILUC, Bujumbura'
+    lieu:          string   // 'Centre CEPRODILIC, Bujumbura'
     lieuNom:       string
     lieuVille:     string
     prix:          string   // '200 000 FBU'

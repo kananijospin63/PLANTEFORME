@@ -40,7 +40,7 @@ const MODELE = `Bonjour,
 
 La session du 08 au 20 février approche. Voici les informations essentielles pour préparer votre participation.
 
-• Lieu : Centre CEPRODILUC, Bujumbura
+• Lieu : Centre CEPRODILIC, Bujumbura
 • Horaires : 15h00 – 19h00
 • À apporter : un ordinateur portable et une connexion internet
 
@@ -352,7 +352,7 @@ export default function AdminNewsletterPage() {
 
                 <div className="px-5 py-3" style={{ background: 'rgba(26,16,13,.03)', borderTop: '1px solid rgba(26,16,13,.06)' }}>
                   <p className="text-[9.5px] leading-relaxed" style={{ color: 'rgba(26,16,13,.35)' }}>
-                    CLUB AI ULBu · Centre CEPRODILUC, Bujumbura · Vous recevez cet email
+                    CLUB AI ULBu · Centre CEPRODILIC, Bujumbura · Vous recevez cet email
                     car vous êtes inscrit à une formation.
                   </p>
                 </div>

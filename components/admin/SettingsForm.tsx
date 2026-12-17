@@ -30,7 +30,7 @@ export default function SettingsForm({ user }: { user: SessionUser }) {
     annulation: true,
     digest: false,
   })
-  const [lieu, setLieu] = useState('Centre CEPRODILUC')
+  const [lieu, setLieu] = useState('Centre CEPRODILIC')
   const [horaires, setHoraires] = useState('15H00 – 19H00')
   const [saved, setSaved] = useState(false)
 

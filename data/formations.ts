@@ -14,7 +14,7 @@ import type { Formation, LieuFormation, MomentFormation } from '@/types'
 // ------------------------------------------------------------
 
 export const LIEU_COMMUN: LieuFormation = {
-  nom: 'Centre CEPRODILUC',
+  nom: 'Centre CEPRODILIC',
   adresse: 'Centre-ville',
   ville: 'Bujumbura',
   pays: 'Burundi',
@@ -31,7 +31,7 @@ export const PRIX_COMMUN     = '200 000 FBU'
 export const FORMATEUR_COMMUN = 'CLUB AI ULBu'
 
 export const CONTACTS = {
-  whatsapp: ['+257 79 49 08 06'],
+  whatsapp: ['+257 79 49 08 06', '+257 77 16 57 41'],
   label: 'WhatsApp',
 }
 

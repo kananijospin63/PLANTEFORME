@@ -17,7 +17,7 @@ const prisma = new PrismaClient()
 // ── Données communes ──────────────────────────────────────────
 
 const LIEU = {
-  nom: 'Centre CEPRODILUC',
+  nom: 'Centre CEPRODILIC',
   adresse: 'Centre-ville',
   ville: 'Bujumbura',
   pays: 'Burundi',
