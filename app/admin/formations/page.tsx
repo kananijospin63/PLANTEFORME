@@ -1,7 +1,12 @@
+'use client'
+
 // ============================================================
 // /admin/formations — catalogue et remplissage des sessions
 // ============================================================
+// Les indicateurs sont calculés à partir des inscriptions réelles.
+// ============================================================
 
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   GraduationCap,
@@ -12,8 +17,9 @@ import {
   ExternalLink,
   Banknote,
 } from 'lucide-react'
-import { FORMATION_STATS, formatFBU } from '@/data/admin'
+import { calculerStats, formatFBU, type AdminInscription } from '@/data/admin'
 import { FORMATIONS, getCategorieLabel } from '@/data/formations'
+import { getInscriptions } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -23,16 +29,29 @@ const CARD: React.CSSProperties = {
 }
 
 export default function AdminFormationsPage() {
-  const totalInscrits = FORMATION_STATS.reduce((s, f) => s + f.inscrits, 0)
-  const totalPlaces = FORMATION_STATS.reduce((s, f) => s + f.capacite, 0)
-  const revenus = FORMATION_STATS.reduce((s, f) => s + f.revenus, 0)
+  const [rows, setRows] = useState<AdminInscription[]>([])
+
+  useEffect(() => {
+    let annule = false
+    getInscriptions().then((res) => {
+      if (!annule && res.success && res.data) setRows(res.data)
+    })
+    return () => {
+      annule = true
+    }
+  }, [])
+
+  const stats = useMemo(() => calculerStats(rows), [rows])
+  const totalInscrits = stats.totalInscritsActifs
+  const totalPlaces = stats.totalPlaces
+  const revenus = stats.formations.reduce((s, f) => s + f.revenus, 0)
 
   return (
     <div className="flex flex-col gap-4">
       {/* Résumé */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { label: 'Formations actives', valeur: String(FORMATION_STATS.length), icon: GraduationCap },
+          { label: 'Formations actives', valeur: String(stats.formations.length), icon: GraduationCap },
           { label: 'Taux de remplissage', valeur: `${Math.round((totalInscrits / totalPlaces) * 100)} %`, icon: Users },
           { label: 'Revenus projetés', valeur: formatFBU(revenus), icon: Banknote },
         ].map((item) => {
@@ -62,8 +81,8 @@ export default function AdminFormationsPage() {
       {/* Cartes formations */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {FORMATIONS.map((formation, index) => {
-          const stats = FORMATION_STATS[index]
-          const complet = stats.remplissage >= 90
+          const formationStats = stats.formations[index]
+          const complet = formationStats.remplissage >= 90
 
           return (
             <article key={formation.slug} className="flex flex-col overflow-hidden" style={CARD}>
@@ -99,20 +118,20 @@ export default function AdminFormationsPage() {
               <div className="px-5 pb-4">
                 <div className="flex items-baseline justify-between mb-1.5">
                   <span className="text-[11px] font-semibold" style={{ color: 'rgba(26,16,13,.55)' }}>
-                    {stats.inscrits} inscrits sur {stats.capacite}
+                    {formationStats.inscrits} inscrit{formationStats.inscrits > 1 ? 's' : ''} sur {formationStats.capacite}
                   </span>
                   <span
                     className="text-[11px] font-bold"
                     style={{ color: complet ? '#a13a2f' : 'var(--copper)' }}
                   >
-                    {stats.remplissage} %
+                    {formationStats.remplissage} %
                   </span>
                 </div>
                 <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(26,16,13,.07)' }}>
                   <div
                     className="h-full rounded-full"
                     style={{
-                      width: `${stats.remplissage}%`,
+                      width: `${formationStats.remplissage}%`,
                       background: complet
                         ? 'linear-gradient(90deg,var(--copper),#a13a2f)'
                         : 'linear-gradient(90deg,var(--gold),var(--copper))',

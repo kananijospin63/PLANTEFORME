@@ -4,7 +4,7 @@
 // /admin/newsletter — campagne email vers les inscrits du site
 // ============================================================
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Send,
   Users,
@@ -17,15 +17,16 @@ import {
   Loader2,
 } from 'lucide-react'
 import {
-  INSCRIPTIONS,
   FORMATION_OPTIONS,
   NEWSLETTERS,
   AUDIENCE_LABEL,
   destinataires,
   formatHeure,
+  type AdminInscription,
   type AudienceId,
   type Newsletter,
 } from '@/data/admin'
+import { getInscriptions } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -50,6 +51,18 @@ Répondez directement à cet email si vous avez la moindre question.
 L'équipe CLUB AI ULBu`
 
 export default function AdminNewsletterPage() {
+  const [rows, setRows] = useState<AdminInscription[]>([])
+
+  useEffect(() => {
+    let annule = false
+    getInscriptions().then((res) => {
+      if (!annule && res.success && res.data) setRows(res.data)
+    })
+    return () => {
+      annule = true
+    }
+  }, [])
+
   const [audience, setAudience] = useState<AudienceId>('TOUS')
   const [formation, setFormation] = useState(FORMATION_OPTIONS[0]?.slug ?? '')
   const [objet, setObjet] = useState('')
@@ -60,8 +73,8 @@ export default function AdminNewsletterPage() {
   const [historique, setHistorique] = useState<Newsletter[]>(NEWSLETTERS)
 
   const cible = useMemo(
-    () => destinataires(audience, audience === 'FORMATION' ? formation : undefined),
-    [audience, formation]
+    () => destinataires(rows, audience, audience === 'FORMATION' ? formation : undefined),
+    [rows, audience, formation]
   )
 
   const destinatairesUniques = useMemo(
@@ -123,7 +136,7 @@ export default function AdminNewsletterPage() {
       {/* Indicateurs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { label: 'Inscrits sur le site', valeur: String(INSCRIPTIONS.length), icon: Users },
+          { label: 'Inscrits sur le site', valeur: String(rows.length), icon: Users },
           { label: 'Taux d’ouverture moyen', valeur: `${moyenOuverture} %`, icon: Mail },
           { label: 'Campagnes envoyées', valeur: String(historique.length), icon: Send },
         ].map((item) => {
@@ -171,7 +184,7 @@ export default function AdminNewsletterPage() {
             <div className="flex flex-wrap gap-1.5">
               {AUDIENCES.map((id) => {
                 const actif = audience === id
-                const total = destinataires(id, id === 'FORMATION' ? formation : undefined).length
+                const total = destinataires(rows, id, id === 'FORMATION' ? formation : undefined).length
                 return (
                   <button
                     key={id}
@@ -372,7 +385,7 @@ export default function AdminNewsletterPage() {
             </p>
             <p className="text-[11.5px]" style={{ color: 'rgba(26,16,13,.45)' }}>
               {destinatairesUniques} adresse{destinatairesUniques > 1 ? 's' : ''} email unique
-              {destinatairesUniques > 1 ? 's' : ''} sur {INSCRIPTIONS.length} inscrits.
+              {destinatairesUniques > 1 ? 's' : ''} sur {rows.length} inscrits.
             </p>
           </div>
         </div>

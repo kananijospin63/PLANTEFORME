@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Prisma } from '@prisma/client'
 import { ZodError } from 'zod'
+import { prisma } from '@/lib/prisma'
 import { inscriptionSchema } from '@/lib/validations'
 import { createInscription } from '@/lib/services/inscription.service'
 import {
@@ -135,4 +136,86 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
 export async function OPTIONS(): Promise<NextResponse> {
   return new NextResponse(null, { status: 204 })
+}
+
+// ============================================================
+// GET /api/inscriptions — Liste des inscriptions réelles (admin)
+// ============================================================
+// Nécessaire quand NEXT_PUBLIC_API_URL est vide (déploiement
+// unifié sur Vercel) : les pages /admin lisent cette route au
+// lieu d'un jeu de démonstration.
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const { searchParams } = request.nextUrl
+  const page = Math.max(1, parseInt(searchParams.get('page') ?? '1', 10) || 1)
+  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') ?? '50', 10) || 50))
+  const statutRaw = searchParams.get('statut')
+  const statut =
+    statutRaw === 'EN_ATTENTE' || statutRaw === 'CONFIRMEE' || statutRaw === 'ANNULEE'
+      ? statutRaw
+      : undefined
+
+  const where: Record<string, unknown> = statut ? { statut } : {}
+
+  try {
+    const [total, inscriptions] = await Promise.all([
+      prisma.inscription.count({ where }),
+      prisma.inscription.findMany({
+        where,
+        skip: (page - 1) * limit,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        include: { participant: true, formation: true },
+      }),
+    ])
+
+    const data = inscriptions.map((i) => ({
+      id: i.id,
+      reference: i.reference,
+      statut: i.statut,
+      motivation: i.motivation,
+      createdAt: i.createdAt.toISOString(),
+      makeNotified: i.makeNotified,
+      participant: {
+        nom: i.participant.nom,
+        prenom: i.participant.prenom,
+        email: i.participant.email,
+        telephone: i.participant.telephone,
+        fonction: i.participant.fonction,
+        entreprise: i.participant.entreprise,
+        niveauIA: i.participant.niveauIA,
+      },
+      formation: {
+        titre: i.formation.titre,
+        slug: i.formation.slug,
+        date: i.formation.date,
+        heureDebut: i.formation.heureDebut,
+        heureFin: i.formation.heureFin,
+        lieu: i.formation.lieu,
+        prix: i.formation.prix,
+        prixAffiche: i.formation.prixAffiche,
+      },
+    }))
+
+    return NextResponse.json({
+      success: true,
+      data,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page * limit < total,
+        hasPrevPage: page > 1,
+      },
+    })
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientInitializationError) {
+      logger.server.error('GET /api/inscriptions — base injoignable', error)
+      return serviceUnavailable(
+        "Le service est momentanément indisponible. Veuillez réessayer dans quelques instants."
+      )
+    }
+    logger.server.error('GET /api/inscriptions', error)
+    return serverError()
+  }
 }

@@ -27,7 +27,7 @@ import {
 } from 'lucide-react'
 import type { SessionUser } from '@/lib/session'
 import { ROLE_LABEL } from '@/lib/session'
-import { KPI, MESSAGES } from '@/data/admin'
+import { getInscriptions } from '@/services/api'
 
 interface NavItem {
   href: string
@@ -48,7 +48,7 @@ const NAV: NavGroup[] = [
     titre: 'Pilotage',
     items: [
       { href: '/admin',              label: 'Vue d’ensemble', icon: LayoutDashboard, exact: true },
-      { href: '/admin/inscriptions', label: 'Inscriptions',   icon: ClipboardList, badge: KPI.enAttente },
+      { href: '/admin/inscriptions', label: 'Inscriptions',   icon: ClipboardList },
       { href: '/admin/participants', label: 'Participants',   icon: Users },
     ],
   },
@@ -61,7 +61,7 @@ const NAV: NavGroup[] = [
   {
     titre: 'Communication',
     items: [
-      { href: '/admin/messages', label: 'Messages', icon: MessageSquare, badge: MESSAGES.filter((m) => !m.lu).length },
+      { href: '/admin/messages', label: 'Messages', icon: MessageSquare },
       { href: '/admin/newsletter', label: 'Newsletter', icon: Send },
     ],
   },
@@ -97,11 +97,33 @@ export default function AdminShell({
   const [drawer, setDrawer] = useState(false)
   const [userMenu, setUserMenu] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
+  const [enAttente, setEnAttente] = useState(0)
 
   useEffect(() => {
     setDrawer(false)
     setUserMenu(false)
   }, [pathname])
+
+  // Badge « Inscriptions » calculé à partir des vraies demandes en attente.
+  useEffect(() => {
+    let annule = false
+    getInscriptions().then((res) => {
+      if (!annule && res.success && res.data) {
+        setEnAttente(res.data.filter((i) => i.statut === 'EN_ATTENTE').length)
+      }
+    })
+    return () => {
+      annule = true
+    }
+  }, [])
+
+  // Injecte le badge réel dans le menu (aucune valeur de démonstration).
+  const navAvecBadges: NavGroup[] = NAV.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.href === '/admin/inscriptions' ? { ...item, badge: enAttente } : item
+    ),
+  }))
 
   async function logout() {
     setLoggingOut(true)
@@ -145,7 +167,7 @@ export default function AdminShell({
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-5 flex flex-col gap-6" aria-label="Navigation administration">
-        {NAV.map((group) => {
+        {navAvecBadges.map((group) => {
           const items = group.items.filter((item) => !item.adminOnly || user.role === 'ADMIN')
           if (!items.length) return null
 
@@ -327,16 +349,9 @@ export default function AdminShell({
           <Link
             href="/admin/messages"
             className="relative p-2 rounded-xl transition-colors hover:bg-black/5"
-            aria-label={`Messages non lus : ${MESSAGES.filter((m) => !m.lu).length}`}
+            aria-label="Messages"
           >
             <Bell size={17} style={{ color: 'rgba(26,16,13,.6)' }} />
-            {MESSAGES.some((m) => !m.lu) && (
-              <span
-                className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
-                style={{ background: '#ae5837' }}
-                aria-hidden="true"
-              />
-            )}
           </Link>
 
           {/* Menu utilisateur */}

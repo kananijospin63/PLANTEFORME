@@ -7,7 +7,6 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { BarChart3, Users, ShieldCheck } from 'lucide-react'
 import LoginForm from '@/components/admin/LoginForm'
-import { KPI, FORMATION_STATS } from '@/data/admin'
 
 export const metadata: Metadata = {
   title: 'Connexion',
@@ -117,53 +116,6 @@ export default function ConnexionPage() {
           ))}
         </div>
 
-        {/* Aperçu chiffres */}
-        <div className="relative">
-          <div
-            className="rounded-2xl p-5 flex items-center justify-between gap-4"
-            style={{
-              background: 'rgba(255,244,232,.04)',
-              border: '1px solid rgba(255,244,232,.08)',
-              backdropFilter: 'blur(12px)',
-            }}
-          >
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] mb-1.5" style={{ color: 'rgba(255,244,232,.3)' }}>
-                Inscriptions en cours
-              </p>
-              <p
-                className="text-2xl leading-none"
-                style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, color: 'var(--gold)' }}
-              >
-                {KPI.total}
-              </p>
-            </div>
-            <div className="w-px h-10" style={{ background: 'rgba(255,244,232,.1)' }} aria-hidden="true" />
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] mb-1.5" style={{ color: 'rgba(255,244,232,.3)' }}>
-                Formations actives
-              </p>
-              <p
-                className="text-2xl leading-none"
-                style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, color: '#fff4e8' }}
-              >
-                {FORMATION_STATS.length}
-              </p>
-            </div>
-            <div className="w-px h-10" style={{ background: 'rgba(255,244,232,.1)' }} aria-hidden="true" />
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] mb-1.5" style={{ color: 'rgba(255,244,232,.3)' }}>
-                Confirmées
-              </p>
-              <p
-                className="text-2xl leading-none"
-                style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, color: '#fff4e8' }}
-              >
-                {KPI.confirmees}
-              </p>
-            </div>
-          </div>
-        </div>
       </aside>
 
       {/* ── Formulaire ── */}

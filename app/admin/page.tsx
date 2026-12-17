@@ -1,7 +1,13 @@
+'use client'
+
 // ============================================================
 // /admin — Vue d'ensemble du tableau de bord
 // ============================================================
+// Toutes les statistiques proviennent des inscriptions réelles
+// (API → base Neon). Aucune donnée de démonstration n'est affichée.
+// ============================================================
 
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowUpRight,
@@ -15,18 +21,13 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import {
-  KPI,
-  INSCRIPTIONS,
-  INSCRIPTIONS_PAR_JOUR,
-  REPARTITION_FORMATIONS,
-  MESSAGES,
+  calculerStats,
   STATUT_META,
-  TOTAL_INSCRITS_ACTIFS,
-  TOTAL_PLACES,
   formatDate,
   formatFBU,
-  formatHeure,
+  type AdminInscription,
 } from '@/data/admin'
+import { getInscriptions } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -35,58 +36,73 @@ const CARD: React.CSSProperties = {
   boxShadow: '0 1px 2px rgba(26,16,13,.04)',
 }
 
-interface KpiDef {
-  label: string
-  valeur: string
-  suffixe?: string
-  detail: string
-  icon: React.ElementType
-  accent: string
-  fond: string
-}
-
-const KPIS: KpiDef[] = [
-  {
-    label: 'Inscriptions',
-    valeur: String(KPI.total),
-    detail: `${INSCRIPTIONS.filter((i) => i.date >= '2026-11-20').length} sur les 3 derniers jours`,
-    icon: Users,
-    accent: 'var(--copper)',
-    fond: 'rgba(174,88,55,.08)',
-  },
-  {
-    label: 'Confirmées',
-    valeur: String(KPI.confirmees),
-    detail: `${KPI.tauxConfirmation} % du total`,
-    icon: CheckCircle2,
-    accent: '#0f7a52',
-    fond: 'rgba(15,122,82,.08)',
-  },
-  {
-    label: 'Revenus confirmés',
-    valeur: formatFBU(KPI.revenus).replace(' FBU', ''),
-    suffixe: 'FBU',
-    detail: `${KPI.enAttente} paiements en attente`,
-    icon: Banknote,
-    accent: '#b3761a',
-    fond: 'rgba(179,118,26,.1)',
-  },
-  {
-    label: 'Places restantes',
-    valeur: String(KPI.placesRestantes),
-    detail: `Sur ${TOTAL_PLACES} places ouvertes`,
-    icon: Armchair,
-    accent: '#4c5fd5',
-    fond: 'rgba(76,95,213,.08)',
-  },
-]
-
 export default function AdminDashboardPage() {
-  const maxJour = Math.max(...INSCRIPTIONS_PAR_JOUR.map((j) => j.total), 1)
-  const recentes = [...INSCRIPTIONS]
+  const [rows, setRows] = useState<AdminInscription[]>([])
+  const [chargement, setChargement] = useState(true)
+  const [erreur, setErreur] = useState<string | null>(null)
+
+  useEffect(() => {
+    let annule = false
+
+    getInscriptions()
+      .then((res) => {
+        if (annule) return
+        if (res.success && res.data) setRows(res.data)
+        else setErreur(res.error ?? 'Impossible de charger les inscriptions.')
+      })
+      .finally(() => {
+        if (!annule) setChargement(false)
+      })
+
+    return () => {
+      annule = true
+    }
+  }, [])
+
+  const stats = useMemo(() => calculerStats(rows), [rows])
+  const { kpi, formations, parJour } = stats
+
+  const KPIS = [
+    {
+      label: 'Inscriptions',
+      valeur: String(kpi.total),
+      detail: `${parJour.slice(-3).reduce((s, j) => s + j.total, 0)} sur les 3 derniers jours`,
+      icon: Users,
+      accent: 'var(--copper)',
+      fond: 'rgba(174,88,55,.08)',
+    },
+    {
+      label: 'Confirmées',
+      valeur: String(kpi.confirmees),
+      detail: `${kpi.tauxConfirmation} % du total`,
+      icon: CheckCircle2,
+      accent: '#0f7a52',
+      fond: 'rgba(15,122,82,.08)',
+    },
+    {
+      label: 'Revenus confirmés',
+      valeur: formatFBU(kpi.revenus).replace(' FBU', ''),
+      suffixe: 'FBU',
+      detail: `${kpi.enAttente} en attente`,
+      icon: Banknote,
+      accent: '#b3761a',
+      fond: 'rgba(179,118,26,.1)',
+    },
+    {
+      label: 'Places restantes',
+      valeur: String(kpi.placesRestantes),
+      detail: `Sur ${stats.totalPlaces} places ouvertes`,
+      icon: Armchair,
+      accent: '#4c5fd5',
+      fond: 'rgba(76,95,213,.08)',
+    },
+  ]
+
+  const maxJour = Math.max(...parJour.map((j) => j.total), 1)
+  const recentes = [...rows]
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .slice(0, 6)
-  const nonLus = MESSAGES.filter((m) => !m.lu)
+  const totalJours = parJour.reduce((s, j) => s + j.total, 0)
 
   return (
     <div className="flex flex-col gap-5">
@@ -112,11 +128,14 @@ export default function AdminDashboardPage() {
               className="text-[22px] sm:text-[26px] leading-tight tracking-tight mb-2"
               style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, color: '#fff4e8' }}
             >
-              {KPI.enAttente} inscriptions à confirmer
+              {kpi.enAttente > 0
+                ? `${kpi.enAttente} inscription${kpi.enAttente > 1 ? 's' : ''} à confirmer`
+                : `${kpi.total} inscription${kpi.total > 1 ? 's' : ''} reçue${kpi.total > 1 ? 's' : ''}`}
             </h2>
             <p className="text-[13px] max-w-[440px] leading-relaxed" style={{ color: 'rgba(255,244,232,.5)' }}>
-              Les demandes en attente depuis plus de 48 heures risquent
-              d’annuler leur place. Traitez-les en priorité.
+              {kpi.enAttente > 0
+                ? 'Les demandes en attente depuis plus de 48 heures risquent d’annuler leur place. Traitez-les en priorité.'
+                : 'Toutes les inscriptions reçues sont à jour. Consultez la liste complète pour le suivi des participants.'}
             </p>
           </div>
           <Link
@@ -135,37 +154,53 @@ export default function AdminDashboardPage() {
         </div>
       </section>
 
+      {/* ── État de chargement / erreur ── */}
+      {chargement && (
+        <div className="px-4 py-3 rounded-xl text-[12.5px]" style={CARD} role="status">
+          Chargement des données réelles…
+        </div>
+      )}
+      {erreur && (
+        <div
+          role="alert"
+          className="px-4 py-3 rounded-xl text-[12.5px]"
+          style={{ background: 'rgba(161,58,47,.07)', border: '1px solid rgba(161,58,47,.2)', color: '#a13a2f' }}
+        >
+          <span className="font-semibold">Erreur — </span>{erreur}
+        </div>
+      )}
+
       {/* ── KPIs ── */}
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Indicateurs clés">
-        {KPIS.map((kpi) => {
-          const Icon = kpi.icon
+        {KPIS.map((kpiItem) => {
+          const Icon = kpiItem.icon
           return (
-            <div key={kpi.label} className="p-5" style={CARD}>
+            <div key={kpiItem.label} className="p-5" style={CARD}>
               <div className="flex items-start justify-between mb-4">
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center"
-                  style={{ background: kpi.fond }}
+                  style={{ background: kpiItem.fond }}
                   aria-hidden="true"
                 >
-                  <Icon size={16} style={{ color: kpi.accent }} />
+                  <Icon size={16} style={{ color: kpiItem.accent }} />
                 </div>
                 <ArrowUpRight size={14} style={{ color: 'rgba(26,16,13,.2)' }} aria-hidden="true" />
               </div>
               <p className="text-[10px] font-bold uppercase tracking-[0.14em] mb-1.5" style={{ color: 'rgba(26,16,13,.4)' }}>
-                {kpi.label}
+                {kpiItem.label}
               </p>
               <p className="flex items-baseline gap-1.5 leading-none">
                 <span style={{ fontFamily: 'var(--font-unbounded)', fontWeight: 700, fontSize: 24, color: '#1a100d' }}>
-                  {kpi.valeur}
+                  {kpiItem.valeur}
                 </span>
-                {kpi.suffixe && (
+                {kpiItem.suffixe && (
                   <span className="text-[11px] font-bold" style={{ color: 'rgba(26,16,13,.4)' }}>
-                    {kpi.suffixe}
+                    {kpiItem.suffixe}
                   </span>
                 )}
               </p>
               <p className="text-[11px] mt-2" style={{ color: 'rgba(26,16,13,.42)' }}>
-                {kpi.detail}
+                {kpiItem.detail}
               </p>
             </div>
           )
@@ -182,7 +217,7 @@ export default function AdminDashboardPage() {
                 Inscriptions par jour
               </h3>
               <p className="text-[11.5px]" style={{ color: 'rgba(26,16,13,.45)' }}>
-                12 derniers jours · {INSCRIPTIONS_PAR_JOUR.reduce((s, j) => s + j.total, 0)} demandes
+                12 derniers jours · {totalJours} inscription{totalJours > 1 ? 's' : ''}
               </p>
             </div>
             <span
@@ -190,14 +225,14 @@ export default function AdminDashboardPage() {
               style={{ background: 'rgba(15,122,82,.09)', color: '#0f7a52' }}
             >
               <TrendingUp size={12} aria-hidden="true" />
-              +18 %
+              Temps réel
             </span>
           </div>
 
           <div className="flex items-end gap-1.5 sm:gap-2.5 h-[168px]" role="img" aria-label="Histogramme des inscriptions quotidiennes">
-            {INSCRIPTIONS_PAR_JOUR.map((jour, index) => {
+            {parJour.map((jour, index) => {
               const hauteur = Math.max((jour.total / maxJour) * 100, 4)
-              const dernier = index === INSCRIPTIONS_PAR_JOUR.length - 1
+              const dernier = index === parJour.length - 1
               return (
                 <div key={jour.date} className="flex-1 flex flex-col items-center justify-end h-full gap-2">
                   <span className="text-[10px] font-bold" style={{ color: dernier ? 'var(--copper)' : 'rgba(26,16,13,.35)' }}>
@@ -220,7 +255,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex gap-1.5 sm:gap-2.5 mt-2 pt-2" style={{ borderTop: '1px solid rgba(26,16,13,.06)' }}>
-            {INSCRIPTIONS_PAR_JOUR.map((jour) => (
+            {parJour.map((jour) => (
               <span key={jour.date} className="flex-1 text-center text-[9.5px]" style={{ color: 'rgba(26,16,13,.35)' }}>
                 {jour.label}
               </span>
@@ -234,11 +269,11 @@ export default function AdminDashboardPage() {
             Remplissage par formation
           </h3>
           <p className="text-[11.5px] mb-5" style={{ color: 'rgba(26,16,13,.45)' }}>
-            {TOTAL_INSCRITS_ACTIFS} inscrits sur {TOTAL_PLACES} places
+            {stats.totalInscritsActifs} inscrits sur {stats.totalPlaces} places
           </p>
 
           <div className="flex flex-col gap-4">
-            {REPARTITION_FORMATIONS.map((f) => (
+            {formations.map((f) => (
               <div key={f.slug}>
                 <div className="flex items-baseline justify-between gap-3 mb-1.5">
                   <p className="text-[12.5px] font-semibold truncate" style={{ color: '#1a100d' }}>
@@ -320,7 +355,7 @@ export default function AdminDashboardPage() {
                             style={{ background: 'rgba(174,88,55,.1)', color: 'var(--copper)' }}
                             aria-hidden="true"
                           >
-                            {ins.prenom[0]}{ins.nom[0]}
+                            {(ins.prenom[0] ?? '?')}{(ins.nom[0] ?? '')}
                           </div>
                           <div className="min-w-0">
                             <p className="text-[12.5px] font-semibold truncate" style={{ color: '#1a100d' }}>
@@ -354,12 +389,19 @@ export default function AdminDashboardPage() {
                     </tr>
                   )
                 })}
+                {recentes.length === 0 && !chargement && (
+                  <tr>
+                    <td colSpan={4} className="px-6 py-10 text-center text-[12px]" style={{ color: 'rgba(26,16,13,.45)' }}>
+                      Aucune inscription enregistrée pour le moment.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
         </div>
 
-        {/* Messages */}
+        {/* Messages — aucune donnée de démonstration */}
         <div style={CARD} className="flex flex-col overflow-hidden">
           <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: '1px solid rgba(26,16,13,.07)' }}>
             <h3 className="text-[14px] font-bold" style={{ color: '#1a100d' }}>
@@ -367,49 +409,29 @@ export default function AdminDashboardPage() {
             </h3>
             <span
               className="text-[10px] font-bold px-2 py-0.5 rounded-md"
-              style={{ background: 'rgba(174,88,55,.1)', color: 'var(--copper)' }}
+              style={{ background: 'rgba(26,16,13,.05)', color: 'rgba(26,16,13,.45)' }}
             >
-              {nonLus.length} non lus
+              0 non lus
             </span>
           </div>
 
-          <ul className="flex flex-col">
-            {MESSAGES.slice(0, 4).map((msg) => (
-              <li key={msg.id} style={{ borderTop: '1px solid rgba(26,16,13,.055)' }}>
-                <Link
-                  href="/admin/messages"
-                  className="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-black/[0.02]"
-                >
-                  <div
-                    className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                    style={{
-                      background: msg.lu ? 'rgba(26,16,13,.05)' : 'rgba(239,201,140,.28)',
-                      color: msg.lu ? 'rgba(26,16,13,.4)' : '#8a5a2b',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <MessageSquare size={13} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[12px] font-semibold truncate" style={{ color: '#1a100d' }}>
-                      {msg.sujet}
-                    </p>
-                    <p className="text-[11px] truncate" style={{ color: 'rgba(26,16,13,.45)' }}>
-                      {msg.auteur}
-                    </p>
-                    <p className="text-[10px] mt-0.5" style={{ color: 'rgba(26,16,13,.32)' }}>
-                      {formatHeure(msg.date)}
-                    </p>
-                  </div>
-                  {!msg.lu && (
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0 mt-2" style={{ background: 'var(--copper)' }} aria-hidden="true" />
-                  )}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center">
+            <div
+              className="w-11 h-11 rounded-xl flex items-center justify-center mb-3"
+              style={{ background: 'rgba(26,16,13,.04)' }}
+              aria-hidden="true"
+            >
+              <MessageSquare size={18} style={{ color: 'rgba(26,16,13,.3)' }} />
+            </div>
+            <p className="text-[13px] font-semibold" style={{ color: '#1a100d' }}>
+              Aucun message
+            </p>
+            <p className="text-[11.5px] mt-1" style={{ color: 'rgba(26,16,13,.45)' }}>
+              Les messages apparaîtront ici lorsqu'ils seront enregistrés.
+            </p>
+          </div>
 
-          <div className="mt-auto p-4" style={{ borderTop: '1px solid rgba(26,16,13,.07)' }}>
+          <div className="p-4" style={{ borderTop: '1px solid rgba(26,16,13,.07)' }}>
             <Link
               href="/admin/messages"
               className="flex items-center justify-center gap-2 h-9 rounded-xl text-[12px] font-semibold transition-colors"
@@ -437,7 +459,7 @@ export default function AdminDashboardPage() {
               Prochaine session — 08 au 20 février 2027
             </p>
             <p className="text-[11.5px]" style={{ color: 'rgba(26,16,13,.45)' }}>
-              Centre CEPRODILIC, Bujumbura · 15h00 – 19h00 · 4 formations
+              Centre CEPRODILIC, Bujumbura · 15h00 – 19h00 · {formations.length} formations
             </p>
           </div>
         </div>
