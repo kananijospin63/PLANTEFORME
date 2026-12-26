@@ -95,6 +95,11 @@
   0%,100% { box-shadow:0 0 0 0 rgb(var(--gold-rgb) / .16), inset 0 0 0 1px rgb(var(--gold-rgb) / .25) }
   50%     { box-shadow:0 0 24px 1px rgb(var(--gold-rgb) / .28), inset 0 0 0 1px rgb(var(--gold-rgb) / .55) }
 }
+/* Clignotant de moto : allumé / éteint net, en rouge */
+@keyframes motoBlink {
+  0%,49%   { opacity:1 }
+  50%,100% { opacity:.08 }
+}
 @keyframes statIn {
   from { opacity:0; transform:perspective(900px) rotateX(7deg) rotateY(-5deg) translateY(26px) translateZ(-24px) }
   to   { opacity:1; transform:perspective(900px) rotateX(5deg) rotateY(-3deg) translateY(0) translateZ(0) }
@@ -226,6 +231,17 @@
     background: rgba(255,244,232,.055);
     border: 1px solid rgb(var(--gold-rgb) / .32);
     animation: slideUp .45s ease-out both, limitedGlow 2.4s ease-in-out infinite;
+  }
+  /* Clignotant moto : rouge vif qui s'allume et s'éteint sèchement */
+  .moto-blink {
+    color: #ef4444;
+    text-shadow: 0 0 10px rgba(239,68,68,.65);
+    animation: motoBlink .9s steps(1, end) infinite;
+  }
+  .moto-blink-dot {
+    background: #ef4444;
+    box-shadow: 0 0 10px 2px rgba(239,68,68,.75);
+    animation: motoBlink .9s steps(1, end) infinite;
   }
 
   /* Animations d'entrée */

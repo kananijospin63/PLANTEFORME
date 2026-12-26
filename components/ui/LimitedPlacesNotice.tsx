@@ -63,20 +63,19 @@ export default function LimitedPlacesNotice() {
       role="status"
       aria-label={`Places limitées — ${PHRASE}`}
     >
-      <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+      <span className="moto-blink-dot relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
         <span
           className="absolute inset-0 rounded-full animate-ping"
-          style={{ background: 'var(--gold)', opacity: 0.55 }}
+          style={{ background: '#ef4444', opacity: 0.55 }}
         />
         <span
           className="relative h-2.5 w-2.5 rounded-full"
-          style={{ background: 'var(--gold)' }}
+          style={{ background: '#ef4444' }}
         />
       </span>
 
       <span
-        className="text-[10px] font-bold uppercase tracking-[0.18em]"
-        style={{ color: 'var(--gold)' }}
+        className="moto-blink text-[10px] font-bold uppercase tracking-[0.18em]"
         aria-hidden="true"
       >
         Places limitées
@@ -90,15 +89,15 @@ export default function LimitedPlacesNotice() {
 
       {/* Texte écrit/effacé : la version invisible garde la largeur stable */}
       <span className="relative inline-flex items-center text-sm" aria-hidden="true">
-        <span className="invisible whitespace-nowrap" style={{ color: 'rgba(255,244,232,.6)' }}>
+        <span className="invisible whitespace-nowrap" style={{ color: '#ef4444' }}>
           {PHRASE}
         </span>
         <span
           className="absolute left-0 top-0 whitespace-nowrap"
-          style={{ color: 'rgba(255,244,232,.6)' }}
+          style={{ color: '#ef4444' }}
         >
           {visible}
-          <span className="typing-caret" style={{ color: 'var(--gold)' }}>|</span>
+          <span className="typing-caret" style={{ color: '#ef4444' }}>|</span>
         </span>
       </span>
 
