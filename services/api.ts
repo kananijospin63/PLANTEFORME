@@ -618,3 +618,51 @@ export async function renvoyerConfirmation(
     }
   }
 }
+
+/**
+ * Supprime définitivement une inscription ET le participant associé
+ * de la base de données (espace admin, irréversible).
+ * Production : DELETE /api/inscriptions/[reference]
+ */
+export async function supprimerInscription(
+  reference: string
+): Promise<ApiResponse<{ reference: string; participantId: string; nom: string; prenom: string }>> {
+  const ref = reference.trim().toUpperCase()
+
+  if (!/^CLUBAI-\d{4}-\d{4}$/.test(ref)) {
+    return { success: false, error: `La référence "${reference}" est invalide.` }
+  }
+
+  try {
+    const res = await fetch(
+      `${API_URL}/api/inscriptions/${encodeURIComponent(ref)}`,
+      { method: 'DELETE', headers: { 'Content-Type': 'application/json' } }
+    )
+
+    let json: {
+      success?: boolean
+      message?: string
+      data?: { reference: string; participantId: string; nom: string; prenom: string }
+    } | null = null
+    try {
+      json = await res.json()
+    } catch {
+      json = null
+    }
+
+    if (!res.ok) {
+      return {
+        success: false,
+        error: json?.message ?? `La suppression a échoué (code ${res.status}).`,
+      }
+    }
+
+    return { success: true, data: json?.data, message: json?.message }
+  } catch (error) {
+    console.error('[supprimerInscription]', error)
+    return {
+      success: false,
+      error: 'La connexion au serveur a échoué. Réessayez dans un instant.',
+    }
+  }
+}

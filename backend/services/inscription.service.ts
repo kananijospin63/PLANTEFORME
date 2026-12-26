@@ -346,6 +346,51 @@ export async function renvoyerConfirmation(
   return validerInscription(reference, { force: true })
 }
 
+// ── Suppression d'une inscription et du participant (espace admin) ──
+
+export interface SuppressionInscriptionResult {
+  reference: string
+  participantId: string
+  nom: string
+  prenom: string
+}
+
+/**
+ * Supprime définitivement une inscription ET le participant associé
+ * de la base de données.
+ *
+ * Le schéma Prisma applique `onDelete: Cascade` sur la relation
+ * Inscription → Participant : supprimer le participant entraîne donc
+ * aussi la suppression de toutes ses inscriptions (dont celle visée).
+ * On supprime l'inscription explicitement d'abord pour renvoyer un
+ * résultat explicite, puis le participant pour ne laisser aucune
+ * donnée de la personne en base.
+ */
+export async function supprimerInscription(
+  reference: string
+): Promise<SuppressionInscriptionResult> {
+  const inscription = await prisma.inscription.findUnique({
+    where:   { reference },
+    include: { participant: true },
+  })
+
+  if (!inscription) {
+    throw new InscriptionNotFoundError(reference)
+  }
+
+  const participantId = inscription.participantId
+  const { nom, prenom } = inscription.participant
+
+  await prisma.$transaction([
+    prisma.inscription.delete({ where: { reference } }),
+    prisma.participant.delete({ where: { id: participantId } }),
+  ])
+
+  logger.info('Inscription et participant supprimés', { reference, participantId })
+
+  return { reference, participantId, nom, prenom }
+}
+
 // ── Lecture des inscriptions (espace admin) ───────────────────
 
 export interface InscriptionListItem {

@@ -15,6 +15,7 @@ import {
   ChevronDown,
   Filter,
   RefreshCw,
+  Trash2,
 } from 'lucide-react'
 import {
   FORMATION_OPTIONS,
@@ -24,7 +25,7 @@ import {
   type AdminInscription,
   type StatutInscription,
 } from '@/data/admin'
-import { validerInscription, getInscriptions, renvoyerConfirmation } from '@/services/api'
+import { validerInscription, getInscriptions, renvoyerConfirmation, supprimerInscription } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -168,6 +169,35 @@ export default function AdminInscriptionsPage() {
       })
     }
 
+    setValidationEnCours(null)
+  }
+
+  /** Supprime définitivement l'inscription et le participant de la base Neon. */
+  async function supprimerParticipant(row: AdminInscription) {
+    if (validationEnCours) return
+    const nomComplet = `${row.prenom} ${row.nom}`
+    const confirme = window.confirm(
+      `Supprimer définitivement ${nomComplet} (${row.reference}) ?\n\n` +
+      "L'inscription ET le participant seront supprimés de la base de données. Cette action est irréversible."
+    )
+    if (!confirme) return
+
+    setValidationEnCours(row.reference)
+    setRetour(null)
+
+    const res = await supprimerInscription(row.reference)
+
+    if (!res.success) {
+      setRetour({ type: 'erreur', texte: res.error ?? 'La suppression a échoué.' })
+      setValidationEnCours(null)
+      return
+    }
+
+    setRows((prev) => prev.filter((r) => r.id !== row.id))
+    setRetour({
+      type: 'ok',
+      texte: `${nomComplet} (${row.reference}) a été supprimé(e) de la base de données.`,
+    })
     setValidationEnCours(null)
   }
 
@@ -487,6 +517,17 @@ export default function AdminInscriptionsPage() {
                         >
                           <Phone size={14} />
                         </a>
+                        <button
+                          type="button"
+                          onClick={() => supprimerParticipant(row)}
+                          disabled={validationEnCours === row.reference}
+                          title="Supprimer définitivement l'inscription et le participant de la base"
+                          aria-label={`Supprimer définitivement ${row.prenom} ${row.nom}`}
+                          className="p-1.5 rounded-lg transition-colors hover:bg-[rgba(161,58,47,.12)] disabled:opacity-40 disabled:cursor-wait"
+                          style={{ color: '#a13a2f' }}
+                        >
+                          <Trash2 size={14} />
+                        </button>
                       </div>
                     </td>
                   </tr>

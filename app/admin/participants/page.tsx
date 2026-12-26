@@ -5,14 +5,14 @@
 // ============================================================
 
 import { useEffect, useMemo, useState } from 'react'
-import { Search, Mail, Phone, ChevronDown } from 'lucide-react'
+import { Search, Mail, Phone, ChevronDown, Trash2 } from 'lucide-react'
 import {
   STATUT_META,
   formatDate,
   type AdminInscription,
   type NiveauIA,
 } from '@/data/admin'
-import { getInscriptions } from '@/services/api'
+import { getInscriptions, supprimerInscription } from '@/services/api'
 
 const CARD: React.CSSProperties = {
   background: '#fff',
@@ -33,6 +33,35 @@ export default function AdminParticipantsPage() {
   const [rows, setRows] = useState<AdminInscription[]>([])
   const [recherche, setRecherche] = useState('')
   const [niveau, setNiveau] = useState<'TOUS' | NiveauIA>('TOUS')
+  const [suppressionEnCours, setSuppressionEnCours] = useState<string | null>(null)
+  const [retour, setRetour] = useState<{ type: 'ok' | 'erreur'; texte: string } | null>(null)
+
+  /** Supprime définitivement l'inscription et le participant de la base Neon. */
+  async function supprimerParticipant(p: AdminInscription) {
+    if (suppressionEnCours) return
+    const nomComplet = `${p.prenom} ${p.nom}`
+    const confirme = window.confirm(
+      `Supprimer définitivement ${nomComplet} (${p.reference}) ?\n\n` +
+      "L'inscription ET le participant seront supprimés de la base de données. Cette action est irréversible."
+    )
+    if (!confirme) return
+
+    setSuppressionEnCours(p.reference)
+    setRetour(null)
+
+    const res = await supprimerInscription(p.reference)
+
+    if (!res.success) {
+      setRetour({ type: 'erreur', texte: res.error ?? 'La suppression a échoué.' })
+    } else {
+      setRows((prev) => prev.filter((r) => r.id !== p.id))
+      setRetour({
+        type: 'ok',
+        texte: `${nomComplet} (${p.reference}) a été supprimé(e) de la base de données.`,
+      })
+    }
+    setSuppressionEnCours(null)
+  }
 
   // Participants réels, via l'API (auparavant `INSCRIPTIONS`, un jeu
   // de démonstration de data/admin.ts).
@@ -69,6 +98,33 @@ export default function AdminParticipantsPage() {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Retour de suppression */}
+      {retour && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-start gap-2.5 px-4 py-3 rounded-xl text-[12.5px]"
+          style={{
+            background: retour.type === 'ok' ? 'rgba(15,122,82,.07)' : 'rgba(161,58,47,.07)',
+            border: `1px solid ${retour.type === 'ok' ? 'rgba(15,122,82,.2)' : 'rgba(161,58,47,.2)'}`,
+            color: retour.type === 'ok' ? '#0f7a52' : '#a13a2f',
+          }}
+        >
+          <span className="font-semibold shrink-0">
+            {retour.type === 'ok' ? 'Supprimé' : 'Attention'}
+          </span>
+          <span className="flex-1 leading-relaxed">{retour.texte}</span>
+          <button
+            type="button"
+            onClick={() => setRetour(null)}
+            className="shrink-0 opacity-60 hover:opacity-100 transition-opacity"
+            aria-label="Masquer le message"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       {/* Répartition par niveau */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {repartition.map((r) => (
@@ -202,6 +258,17 @@ export default function AdminParticipantsPage() {
                   <Phone size={12} aria-hidden="true" />
                   WhatsApp
                 </a>
+                <button
+                  type="button"
+                  onClick={() => supprimerParticipant(p)}
+                  disabled={suppressionEnCours === p.reference}
+                  title="Supprimer définitivement l'inscription et le participant de la base"
+                  aria-label={`Supprimer définitivement ${p.prenom} ${p.nom}`}
+                  className="w-8 h-8 inline-flex items-center justify-center rounded-lg transition-colors hover:bg-[rgba(161,58,47,.12)] disabled:opacity-40 disabled:cursor-wait"
+                  style={{ color: '#a13a2f' }}
+                >
+                  <Trash2 size={13} aria-hidden="true" />
+                </button>
               </div>
             </article>
           )
