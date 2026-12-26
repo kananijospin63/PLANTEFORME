@@ -266,15 +266,15 @@ export const FORMATIONS: Formation[] = [
       },
       {
         id:    'mod-4-5',
-        titre: "Intégration d'APIs IA & Automatisation des workflows",
+        titre: 'Déploiement, Mise en production & Soutenance du projet fil rouge',
         description:
-          "Intégrer des APIs comme OpenAI ou Gemini dans une application web et automatiser les workflows de développement.",
+          "Déployer l'application en production (frontend sur Vercel, backend sur Render et base de données sur Neon) et présenter le projet fil rouge développé tout au long de la semaine.",
       },
       {
         id:    'mod-4-6',
-        titre: 'Déploiement, Mise en production & Soutenance du projet fil rouge',
+        titre: 'Projet final',
         description:
-          "Déployer l'application en production et présenter le projet fil rouge développé tout au long de la semaine.",
+          "Réaliser et présenter le projet fil rouge développé tout au long de la semaine, de la conception au déploiement, avec l'IA comme copilote.",
       },
     ],
     sessions: [
@@ -282,8 +282,8 @@ export const FORMATIONS: Formation[] = [
       { numero: 2, titre: "UI/UX & Développement Frontend assisté par IA",           date: 'Mardi 09 février 2027',    horaire: '14H00 – 18H00' },
       { numero: 3, titre: "Backend, API & Base de données avec l'IA",                date: 'Mercredi 10 février 2027', horaire: '14H00 – 18H00' },
       { numero: 4, titre: "Qualité, Débogage, Tests & Sécurité",                     date: 'Jeudi 11 février 2027',    horaire: '14H00 – 18H00' },
-      { numero: 5, titre: "Intégration d'APIs IA & Automatisation des workflows",    date: 'Vendredi 12 février 2027', horaire: '14H00 – 18H00' },
-      { numero: 6, titre: 'Déploiement, Mise en production & Soutenance',            date: 'Samedi 13 février 2027',   horaire: '14H00 – 18H00' },
+      { numero: 5, titre: 'Déploiement, Mise en production & Soutenance du projet fil rouge', date: 'Vendredi 12 février 2027', horaire: '14H00 – 18H00' },
+      { numero: 6, titre: 'Projet final',                                            date: 'Samedi 13 février 2027',   horaire: '14H00 – 18H00' },
     ],
     projetFinal:
       "Chaque participant développe une application web complète (de la conception au déploiement) avec l'IA comme copilote, et la présente lors de la soutenance finale.",

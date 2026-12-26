@@ -213,15 +213,15 @@ const formations = [
       },
       {
         id: 'mod-4-5',
-        titre: "Intégration d'APIs IA & Automatisation des workflows",
+        titre: 'Déploiement, Mise en production & Soutenance du projet fil rouge',
         description:
-          "Intégrer des APIs comme OpenAI ou Gemini dans une application web et automatiser les workflows de développement.",
+          "Déployer l'application en production (frontend sur Vercel, backend sur Render et base de données sur Neon) et présenter le projet fil rouge développé tout au long de la semaine.",
       },
       {
         id: 'mod-4-6',
-        titre: 'Déploiement, Mise en production & Soutenance du projet fil rouge',
+        titre: 'Projet final',
         description:
-          "Déployer l'application en production et présenter le projet fil rouge développé tout au long de la semaine.",
+          "Réaliser et présenter le projet fil rouge développé tout au long de la semaine, de la conception au déploiement, avec l'IA comme copilote.",
       },
     ],
     projetFinal:
