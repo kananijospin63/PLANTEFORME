@@ -250,12 +250,21 @@ export const FORMATIONS: Formation[] = [
         id:    'mod-4-2',
         titre: 'UI/UX & Développement Frontend assisté par IA',
         description:
-          "Concevoir des interfaces modernes et générer du code frontend (HTML, CSS, JavaScript/React) avec l'aide de l'IA.",
+          'FRONTEND\n' +
+          'HTML · CSS · TypeScript · React\n' +
+          'Interface visible par les utilisateurs\n\n' +
+          "Concevoir des interfaces modernes et générer du code frontend avec l'aide de l'IA.",
       },
       {
         id:    'mod-4-3',
         titre: "Backend, API & Base de données avec l'IA",
         description:
+          'BACKEND\n' +
+          'Node.js · Express.js\n' +
+          'API · Authentification · Logique métier\n\n' +
+          'BASE DE DONNÉES\n' +
+          'PostgreSQL · Prisma\n' +
+          'Stockage et organisation des données\n\n' +
           "Construire un backend fonctionnel, créer des APIs REST et concevoir une base de données avec l'assistance de l'IA.",
       },
       {

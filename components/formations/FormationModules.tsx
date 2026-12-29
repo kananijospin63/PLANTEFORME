@@ -59,7 +59,7 @@ export default function FormationModules({ modules, projetFinal, sessions, plann
                       {module.titre}
                     </h3>
                     {module.description && (
-                      <p className="text-sm leading-relaxed" style={{ color: 'rgba(26,16,13,.6)' }}>
+                      <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: 'rgba(26,16,13,.6)' }}>
                         {module.description}
                       </p>
                     )}
